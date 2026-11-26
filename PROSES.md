@@ -41,3 +41,48 @@ cocok. Satu selisih diperbaiki: "Rapat kerja 2025" terlipat dua baris di kartu k
 
 **Jebakan:** Chrome headless di Windows punya lebar jendela minimum ±500 px, sehingga tangkapan "390 px"
 sebenarnya memotong halaman selebar 500 px dan tampak rusak. Tangkapan ponsel diambil lewat iframe 390 px.
+
+## M1 — Database Supabase (26 Nov 2026)
+
+**Skema** (`supabase/migrations/0001`–`0004`): `anggota` (profil 1:1 akun Auth: divisi, jabatan, pengurus inti),
+`kegiatan`, `dokumen` + `dokumen_versi`, `pengumuman` + `pengumuman_baca`, `tugas`, `notifikasi`, dan bucket
+Storage privat `dokumen` (PDF/DOCX/XLSX, maks 10 MB, sama dengan teks di layar Upload Berkas).
+
+Temuan usability testing langsung jadi bentuk data:
+
+| Temuan (Iterasi v2) | Di database |
+|---|---|
+| T1 "Aktif/Kedaluwarsa" membingungkan | status dokumen `berlaku` / `arsip` |
+| T2 "Ganti Berkas" membingungkan | "Unggah Versi Baru" = baris baru di `dokumen_versi`; versi lama tetap ada |
+| T4 pengumuman tak langsung ditemukan | `pengumuman_baca` per anggota → hitungan "belum dibaca" bisa dihitung |
+
+**Hak akses (RLS)** — prinsipnya *keanggotaan*, bukan sekadar "sudah login":
+
+| Data | Siapa boleh |
+|---|---|
+| semua tabel | hanya akun yang punya baris di `anggota` (orang yang mendaftar sendiri melihat 0 baris) |
+| pengumuman | hanya penerimanya: semua / pengurus inti / divisi tertentu, ditambah pembuatnya |
+| konfirmasi baca | milik sendiri; pembuat pengumuman boleh melihat siapa yang sudah konfirmasi |
+| notifikasi | milik sendiri; kolom yang boleh diubah hanya `dibaca_pada` |
+| anon (belum login) | tidak ada sama sekali |
+
+**Notifikasi dibuat oleh trigger database**, bukan oleh kode halaman, sehingga tidak mungkin terlewat dari jalur
+mana pun: pengumuman baru → semua penerimanya; tugas ditugaskan/dipindah → yang ditugaskan; versi dokumen ≥ 2 →
+semua anggota kecuali pengunggah. `tambah_versi()` mengunci baris dokumen supaya dua unggahan bersamaan tidak
+mendapat nomor versi yang sama.
+
+**Data demo** (`supabase/seed.sql`, fiktif): 6 akun (password `orbit-demo-2026`), 4 kegiatan, 12 dokumen
+(3 arsip), 5 pengumuman, 6 tugas sesuai papan T09. Tanggal relatif terhadap hari ini.
+
+**Uji**: `npm run db:test` — 28 skenario lulus (orang luar, anon, visibilitas per divisi, konfirmasi atas nama
+orang lain, notifikasi otomatis, versi berurutan, kolom notifikasi yang terkunci). Uji ujung ke ujung lewat
+Auth + Data API: login akun demo berhasil, Salsa (Divisi Acara) melihat 4 dari 5 pengumuman, anon ditolak (401).
+
+**Jebakan:**
+1. `DATABASE_URL` dari dashboard berbentuk *Direct connection* (`db.<ref>.supabase.co`), yang hanya punya alamat
+   IPv6, dan jaringan pengembang tanpa IPv6 → `ENOTFOUND`. Region proyek dicari dari alamat IPv6-nya, lalu
+   dipakai *Session pooler* `aws-0-ap-southeast-2` (Sydney). Pooler `aws-1-…` menjawab "tenant not found".
+2. Akun Auth yang dibuat lewat SQL wajib mengisi kolom token (`confirmation_token` dll.) dengan string kosong;
+   kalau NULL, GoTrue menolak login dengan "Database error querying schema".
+3. Fungsi bantu RLS yang membaca tabel `anggota` dibuat `SECURITY DEFINER`; kalau tidak, kebijakan `anggota`
+   memanggil fungsi yang membaca `anggota` lagi (rekursi).
