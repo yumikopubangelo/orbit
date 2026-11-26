@@ -160,3 +160,12 @@ ke pengunggahnya.
 2. `namaAman("../../rahasia")` menghasilkan `berkas.rahasia`. Unit test menangkapnya; bagian jalur kini dibuang dulu.
 3. Menghapus `.next/dev` (untuk jebakan Tailwind M2) ikut menghapus tipe `PageProps`/`LayoutProps` hasil generate,
    sehingga `tsc` gagal sampai `next dev` dinyalakan lagi. Itu bukan galat kode.
+
+## Catatan: konteks proyek untuk berbagai alat AI (26 Nov 2026)
+
+Konteks proyek dipindah dari `CLAUDE.md` ke **`AGENTS.md`**, konvensi yang dibaca otomatis oleh banyak agen
+(Codex, Cursor, Copilot, dll.). `CLAUDE.md` (Claude Code) dan `GEMINI.md` (Gemini CLI) kini hanya berisi impor
+`@AGENTS.md`, jadi ada satu sumber dan tidak ada salinan yang bisa saling bertentangan. Alat yang tidak membaca
+keduanya (mis. Antigravity) cukup diberi tahu "baca AGENTS.md dulu", atau berkas itu dijadikan *rule* proyek.
+Blok di awal `AGENTS.md` dikelola `next dev` (hanya bagian di antara penandanya yang ditimpa), sehingga konteks
+proyek ditulis di bawah penanda `END`.
