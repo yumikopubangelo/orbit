@@ -21,6 +21,10 @@
   --font-sans: var(--font-orbit), Georgia, serif;
 
   /* Skala teks Figma (ukuran / tinggi baris) */
+  --text-display: 64px;       /* "ORBIT" di halaman login ponsel (M01) */
+  --text-display--line-height: normal;
+  --text-h1: 40px;            /* Heading/H1 */
+  --text-h1--line-height: 48px;
   --text-h2: 32px;            /* Heading/H2 */
   --text-h2--line-height: 40px;
   --text-title: 24px;         /* Title/Large */
@@ -36,6 +40,20 @@
   /* Sudut: --radius-lg Figma = 15px. Jarak memakai skala bawaan Tailwind
      (1 = 4px, 2 = 8px, 4 = 16px, 6 = 24px, 8 = 32px) = --spacing-xs..xl Figma. */
   --radius-kartu: 15px;
+}
+
+/* Atom "Button" (Figma 75:60): px 24, py 12, teks Body -> tinggi 52 px (v2, temuan T5: 44 -> 52 px).
+   Varian warna ditambahkan di tempat pakai: bg-brand (Primary), bg-white + border (Secondary),
+   bg-neutral, bg-ink + text-white (Dark). */
+@utility tombol {
+  @apply inline-flex items-center justify-center gap-2 rounded-kartu px-6 py-3 text-body whitespace-nowrap
+    text-ink disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60;
+}
+
+/* "Input" (Figma): tinggi 46 px, latar putih, garis ink, sudut 15. */
+@utility masukan {
+  @apply h-[46px] w-full rounded-kartu border border-ink bg-white px-4 text-body text-ink outline-none
+    placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/40;
 }
 
 body {

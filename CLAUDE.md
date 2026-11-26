@@ -38,8 +38,10 @@ Next.js 16 berbeda dari versi lama: baca `node_modules/next/dist/docs/` sebelum 
   (1 = 4 px … 8 = 32 px) = `--spacing-xs..xl` Figma.
 - **Ikon = aset SVG dari Figma** di `public/ikon/`, tidak diganti ikon pustaka. Warna tertanam di SVG, jadi
   bottom nav punya berkas aktif dan nonaktif terpisah (`nav-*-aktif.svg`). Top bar memakai ikon 20 px, bottom nav 22 px.
-- **Breakpoint `md` (768 px)**: di bawahnya = desain M (app bar + bottom nav), di atasnya = desain T (top bar).
-  Konten dibatasi `max-w-[1100px]` di layar lebar.
+- **Tiga desain**: ponsel `M01–M10` (390 px), tablet `T01–T10` (834 px), dan desktop `01–21` (1440 px, halaman
+  *Prototype - Usability Testing*, sudah memuat perbaikan v2). Breakpoint: `md` (768 px) = mulai desain T (top bar);
+  `xl` (1280 px) = tata letak desktop bila berbeda dari tablet (mis. Beranda dua kolom, M7).
+- **Jebakan dev**: berkas baru yang membawa kelas Tailwind baru -> restart `next dev` + hapus `.next/dev` (lihat PROSES M2).
 - Komponen dasar di `src/components/ui.tsx`, nama komponen Figma ditulis di komentarnya.
 
 ## Struktur
@@ -49,13 +51,18 @@ src/
   app/
     layout.tsx         # huruf + metadata
     globals.css        # token desain (@theme)
-    (app)/             # halaman setelah login; layout.tsx = AppShell
+    login/             # M01/T01/01: page.tsx, form-kampus.tsx (email+sandi), actions.ts (login/logout)
+    (app)/             # halaman setelah login; layout.tsx = anggotaSaya() + hitung notif + AppShell
       page.tsx         # Beranda (M02/T02)
+      profil/          # profil + Keluar (tak ada di Figma)
   components/
     navigasi.ts        # daftar menu (satu sumber) + aktif()
     app-shell.tsx      # app bar + bottom nav (ponsel), top bar (tablet/desktop)
     ui.tsx             # Badge, JudulBagian, KolomCari, Chip, KartuDaftar, KartuKegiatan
+  proxy.ts             # Next 16 (= middleware): refresh sesi, tamu -> /login
   lib/
+    auth.ts            # anggotaSaya() (cache per request), wajibAnggota()
+    supabase/          # server.ts (klien per request), proxy.ts (updateSession)
     contoh.ts          # DATA CONTOH SEMENTARA (M0), dihapus saat Supabase tersambung
 public/ikon/           # aset SVG dari Figma
 ```
@@ -65,8 +72,8 @@ public/ikon/           # aset SVG dari Figma
 | | Isi |
 |---|---|
 | M0 | Kerangka, token desain, ikon Figma, AppShell, Beranda (data contoh) — **selesai** |
-| M1 | Skema Supabase (anggota, kegiatan, dokumen + versi, pengumuman + konfirmasi, tugas, notifikasi), RLS, data awal |
-| M2 | Login (M01/T01) + proteksi halaman |
+| M1 | Skema Supabase, RLS berbasis keanggotaan, trigger notifikasi, Storage, seed, 28 tes — **selesai** |
+| M2 | Login (M01/T01/01) + proteksi halaman + profil, 7 uji E2E — **selesai** |
 | M3 | Dokumen: daftar + filter, detail, unggah (2 langkah, v2), unggah versi baru, Storage |
 | M4 | Pengumuman: daftar + filter, detail + konfirmasi "Sudah dibaca", buat pengumuman |
 | M5 | Papan tugas (3 kolom / tab di ponsel), tambah & pindah status |
