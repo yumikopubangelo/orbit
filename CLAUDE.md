@@ -55,16 +55,26 @@ src/
     (app)/             # halaman setelah login; layout.tsx = anggotaSaya() + hitung notif + AppShell
       page.tsx         # Beranda (M02/T02)
       profil/          # profil + Keluar (tak ada di Figma)
+      dokumen/         # page.tsx daftar (kartu/tabel, ChipFilter), [id]/ detail + versi-baru.tsx (dialog),
+                       # unggah/ (form 2 langkah), actions.ts (buatDokumen, tambahVersi)
   components/
     navigasi.ts        # daftar menu (satu sumber) + aktif()
     app-shell.tsx      # app bar + bottom nav (ponsel), top bar (tablet/desktop)
-    ui.tsx             # Badge, JudulBagian, KolomCari, Chip, KartuDaftar, KartuKegiatan
+    ui.tsx             # Badge(+BadgeStatus), JudulBagian, KolomCari, Chip, KartuDaftar, KartuKegiatan,
+                       # Breadcrumb, InfoBaris, Keterangan
+    filter.tsx         # ChipFilter (<details>, tanpa JS)
   proxy.ts             # Next 16 (= middleware): refresh sesi, tamu -> /login
   lib/
     auth.ts            # anggotaSaya() (cache per request), wajibAnggota()
-    supabase/          # server.ts (klien per request), proxy.ts (updateSession)
+    supabase/          # server.ts (klien per request), proxy.ts (updateSession), browser.ts (HANYA unggah Storage)
+    dokumen.ts         # kueri daftar/detail + URL bertanda tangan
+    konstanta.ts       # JENIS, STATUS_DOKUMEN, folderUntuk, BERKAS_DIIZINKAN, ORGANISASI
+    format.ts          # tanggal WIB, sisa waktu, ukuran berkas (+ .test.ts)
+    unggah.ts          # cekBerkas, namaAman, tipeBerkas (+ .test.ts)
     contoh.ts          # DATA CONTOH SEMENTARA (M0), dihapus saat Supabase tersambung
 public/ikon/           # aset SVG dari Figma
+scripts/               # db.mjs (migrate/seed/test/reset), tes-skenario.sql (30 uji RLS/trigger), seed-berkas.mjs
+supabase/              # migrations/0001-0007, seed.sql (akun demo *@orbit.demo / orbit-demo-2026), reset.sql
 ```
 
 ## Rencana milestone
@@ -74,7 +84,7 @@ public/ikon/           # aset SVG dari Figma
 | M0 | Kerangka, token desain, ikon Figma, AppShell, Beranda (data contoh) — **selesai** |
 | M1 | Skema Supabase, RLS berbasis keanggotaan, trigger notifikasi, Storage, seed, 28 tes — **selesai** |
 | M2 | Login (M01/T01/01) + proteksi halaman + profil, 7 uji E2E — **selesai** |
-| M3 | Dokumen: daftar + filter, detail, unggah (2 langkah, v2), unggah versi baru, Storage |
+| M3 | Dokumen: daftar + filter, detail, unggah 2 langkah, versi baru, Storage; 20 uji E2E — **selesai** |
 | M4 | Pengumuman: daftar + filter, detail + konfirmasi "Sudah dibaca", buat pengumuman |
 | M5 | Papan tugas (3 kolom / tab di ponsel), tambah & pindah status |
 | M6 | Notifikasi (dibuat otomatis oleh trigger DB) + badge belum dibaca di bel |

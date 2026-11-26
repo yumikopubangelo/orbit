@@ -116,3 +116,47 @@ sandi salah memunculkan pesan, login benar kembali ke halaman yang diminta, prof
 tombol tampil tipis dan kolom isian tak terlihat. Pemindai kelas Tailwind di Turbopack tidak melihat berkas yang
 dibuat setelah server dev menyala. Solusinya: hentikan server, hapus `.next/dev`, nyalakan lagi. Jebakan yang sama
 pernah terjadi di proyek SCM. Sebelum menyimpulkan ada bug CSS, lakukan dulu langkah ini.
+
+## M3 — Dokumen (26 Nov 2026)
+
+**Layar:** daftar (M03 / T03 / 03 desktop), detail (M04 / T04 / 04), Upload Berkas (M05 / T05 / 07–08), dan modal
+Unggah Versi Baru (10–11). Desain desktop v2 dipakai sebagai acuan perbaikan usability:
+
+| Temuan | Di kode |
+|---|---|
+| T1 status tak dipahami | badge **Berlaku** (hijau) / **Arsip** (kuning) + keterangan arti dengan ikon info, di daftar dan detail |
+| T2 "Ganti Berkas" menakutkan | tombol **Unggah Versi Baru** + modal yang menegaskan "versi sebelumnya tetap tersimpan"; riwayat versi di detail |
+| T3 salah klik saat unggah | **Langkah 1** pilih berkas → **Langkah 2** lengkapi detail; kolom wajib bertanda *; tombol Unggah nonaktif dan keterangannya menyebut apa yang masih kurang |
+
+**Tata letak per ukuran:** kartu satu kolom (ponsel), kartu dua kolom (tablet), tabel berkepala gelap (desktop ≥ 1280 px).
+Filter Kegiatan/Jenis/Tahun berupa chip yang membuka daftar pilihan (`<details>`, jalan tanpa JavaScript). Chip yang
+aktif berubah ke state "Active" Figma (latar gelap, label = nilai terpilih). Pencarian dan filter bisa digabung.
+
+**Keputusan teknis:**
+- **Google Drive disimulasikan** dengan Supabase Storage (bucket privat). Supaya tidak menyesatkan pengguna, label
+  "Buka di Google Drive" diganti **"Buka Berkas"**, "Tersimpan di Google Drive" diganti **"Tersimpan di folder ORBIT"**,
+  dan "Pilih dari Google Drive" tampil nonaktif. Jalur folder ("ORBIT / Seminar 2026 / Pelaporan") dihitung dari
+  kegiatan + jenis, sama dengan pola di desain.
+- **Berkas diunggah langsung dari browser ke Storage**, lalu Server Action mencatatnya ke database. Alasannya, Vercel
+  membatasi body request sekitar 4,5 MB, padahal batas berkas 10 MB. Validasi ada di tiga tempat: browser (pesan cepat),
+  Server Action (zod), dan bucket (tipe & ukuran).
+- **`buat_dokumen()`** membuat dokumen dan versi 1 dalam satu transaksi, supaya tak pernah ada dokumen tanpa berkas.
+- Berkas dibuka lewat **URL bertanda tangan berumur 10 menit**; tak ada URL permanen ke berkas organisasi.
+- Pratinjau PDF ditampilkan di halaman (iframe) mulai tablet. Di ponsel diganti kotak keterangan, karena peramban
+  ponsel umumnya tidak menampilkan PDF di dalam halaman.
+- Data demo: nama kegiatan digeser ke **2026** (Figma memakai 2025), supaya cocok dengan tanggal relatif. 14 PDF contoh
+  dibuat oleh `scripts/seed-berkas.mjs` (PDF dibangun manual, tanpa pustaka).
+
+**Uji:** unit test 11 (format tanggal WIB, ukuran berkas, validasi & nama aman berkas), skenario database 30, dan
+**20 uji ujung ke ujung**: semua kombinasi filter/pencarian, detail + unduh berkas, unggah lengkap (tombol nonaktif →
+aktif → tersimpan), unggah versi baru, plus pengecekan bahwa notifikasi versi baru sampai ke 5 anggota lain dan tidak
+ke pengunggahnya.
+
+**Jebakan:**
+1. Semua dokumen seed tampil "diperbarui hari ini". Trigger versi menulis `now()`, dan trigger `updated_at`
+   menimpa setiap perubahan. Perbaikan pertama (`greatest(...)`) masih gagal: kalau hasilnya sama dengan nilai lama,
+   trigger menganggapnya "tidak diisi". Perbaikan akhir: baris hanya diubah kalau versinya memang lebih baru
+   (migrasi 0007, ditambah uji baru).
+2. `namaAman("../../rahasia")` menghasilkan `berkas.rahasia`. Unit test menangkapnya; bagian jalur kini dibuang dulu.
+3. Menghapus `.next/dev` (untuk jebakan Tailwind M2) ikut menghapus tipe `PageProps`/`LayoutProps` hasil generate,
+   sehingga `tsc` gagal sampai `next dev` dinyalakan lagi. Itu bukan galat kode.

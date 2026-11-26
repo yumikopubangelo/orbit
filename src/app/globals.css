@@ -16,6 +16,7 @@
   --color-subtle: #c3c8da;    /* --color-border-subtle: garis atas bottom nav */
   --color-danger: #eb5757;    /* --color-status-danger : badge merah = butuh tindakan */
   --color-success: #3dbe7a;   /* --color-status-success: badge hijau = selesai/aktif */
+  --color-warning: #f2c94c;   /* --color-status-warning: badge kuning = Arsip */
 
   /* Huruf: satu keluarga (IM Fell French Canon), dipasang di layout.tsx */
   --font-sans: var(--font-orbit), Georgia, serif;
@@ -40,6 +41,7 @@
   /* Sudut: --radius-lg Figma = 15px. Jarak memakai skala bawaan Tailwind
      (1 = 4px, 2 = 8px, 4 = 16px, 6 = 24px, 8 = 32px) = --spacing-xs..xl Figma. */
   --radius-kartu: 15px;
+  --radius-tabel: 12px;       /* --radius-md: kepala tabel dokumen (desktop) */
 }
 
 /* Atom "Button" (Figma 75:60): px 24, py 12, teks Body -> tinggi 52 px (v2, temuan T5: 44 -> 52 px).

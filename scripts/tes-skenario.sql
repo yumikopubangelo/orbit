@@ -144,6 +144,17 @@ do $$ begin
 exception when insufficient_privilege then raise notice 'lulus: dokumen atas nama orang lain ditolak';
 end $$;
 
+-- 7b. buat_dokumen: dokumen + versi 1 sekaligus; updated_at = waktu versi terakhir
+select pg_temp.sebagai('salsa@orbit.demo');
+select set_config('uji.id_baru', public.buat_dokumen('Uji dokumen', 'surat', 1, '', 'ORBIT / Uji / Surat',
+  'uji/baru/v1.pdf', 'Uji.pdf', 10, 'application/pdf')::text, true);
+select pg_temp.harus('buat_dokumen -> tepat 1 versi bernomor 1',
+  (select array_agg(nomor) from public.dokumen_versi where dokumen_id = current_setting('uji.id_baru')::bigint) = array[1]);
+reset role;
+select pg_temp.harus('dokumen lama: updated_at = waktu versi terakhirnya (bukan waktu seed)',
+  (select bool_and(d.updated_at = (select max(v.created_at) from public.dokumen_versi v where v.dokumen_id = d.id))
+   from public.dokumen d where d.id <= 12 and d.id <> 1));
+
 -- 8. Tugas: notifikasi ke yang ditugaskan, termasuk saat dipindah
 select pg_temp.sebagai('hafidz@orbit.demo');
 insert into public.tugas (judul, ditugaskan_ke, dibuat_oleh, tenggat)
