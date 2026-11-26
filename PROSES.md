@@ -169,3 +169,197 @@ Konteks proyek dipindah dari `CLAUDE.md` ke **`AGENTS.md`**, konvensi yang dibac
 keduanya (mis. Antigravity) cukup diberi tahu "baca AGENTS.md dulu", atau berkas itu dijadikan *rule* proyek.
 Blok di awal `AGENTS.md` dikelola `next dev` (hanya bagian di antara penandanya yang ditimpa), sehingga konteks
 proyek ditulis di bawah penanda `END`.
+
+## M4 — Pengumuman (26 Nov 2026)
+
+**Layar:** daftar pengumuman (M06 / T06 / desktop), detail pengumuman + konfirmasi "Sudah dibaca" (M07 / T07 / desktop),
+dan buat pengumuman (M08 / T08 / desktop).
+
+| Temuan | Di kode |
+|---|---|
+| T4 pengumuman tak langsung ditemukan | ringkasan jumlah pengumuman yang masih **perlu konfirmasi** di daftar, ditambah chip filter cepat (**Semua**, **Perlu Konfirmasi**, **Sudah Dibaca**, **Penting**, **Divisi / Pengurus Inti**) yang bisa digabung dengan pencarian |
+
+**Keputusan teknis:**
+- **Statistik konfirmasi baca tanpa membocorkan daftar pembaca (`0008_statistik_pengumuman.sql`)**: kebijakan RLS pada
+  `public.pengumuman_baca` sengaja hanya mengizinkan anggota melihat baris miliknya sendiri dan pembuat pengumuman melihat
+  siapa saja yang sudah konfirmasi. Supaya setiap penerima tetap bisa melihat hitungan konfirmasi (mis. `4/5 sudah dibaca`),
+  dibuat fungsi `public.statistik_pengumuman(p_ids bigint[])` (`SECURITY DEFINER`) yang mengecek `boleh_lihat_pengumuman`
+  dan hanya mengembalikan angka agregat (`jumlah_baca`, `total_penerima`). Daftar nama pembaca hanya ditampilkan kepada
+  pembuat pengumuman di halaman detail.
+- **Konfirmasi baca idempoten**: Server Action `konfirmasiBaca` menyimpan baris ke `public.pengumuman_baca` dan mengabaikan
+  galat duplikat (`23505`) tanpa memerlukan kebijakan `UPDATE` pada tabel `pengumuman_baca`.
+- **Buat pengumuman & notifikasi otomatis**: Server Action `buatPengumuman` memvalidasi sasaran (`semua`, `divisi`,
+  `pengurus_inti`), tingkat (`biasa`, `penting`), opsi `perlu_konfirmasi`, serta tautan `dokumen_id` opsional. Trigger
+  database `pengumuman_notif` otomatis mengirim notifikasi ke semua penerima yang berhak kecuali pembuatnya.
+
+**Uji:** unit test 12 (`npm test`), skenario database 32 (`npm run db:test`), serta **13 uji ujung ke ujung (E2E)** di
+peramban: pengalihan login `/pengumuman`, daftar & visibilitas RLS (Salsa melihat 4 pengumuman dan tidak melihat
+pengumuman pengurus inti), kelima chip filter (*Semua*, *Perlu Konfirmasi*, *Sudah Dibaca*, *Penting*, *Divisi Acara*)
+dan *hapus filter*, pencarian kata kunci + keadaan kosong, halaman detail + tautan dokumen terkait, validasi tombol kirim
+nonaktif → aktif saat buat pengumuman baru, konfirmasi baca **"Sudah dibaca"** yang memperbarui status dan daftar pembaca,
+serta verifikasi bahwa trigger database membuat tepat 1 notifikasi untuk anggota Divisi Acara lainnya (Fajar). Data uji
+dibersihkan kembali sesudah pengujian.
+
+**Jebakan:**
+1. Kueri PostgREST `.from("pengumuman").select("..., anggota(...)")` gagal dengan galat relasi ganda (`PGRST201`).
+   Penyebabnya: tabel `pengumuman_baca` memakai kunci utama gabungan `(pengumuman_id, anggota_id)`, sehingga PostgREST
+   mengenalinya sebagai relasi *many-to-many* antara `pengumuman` dan `anggota`, bersaing dengan kunci asing langsung
+   `dibuat_oleh`. Solusinya: sebutkan kunci asing secara eksplisit dengan `anggota!dibuat_oleh(...)`.
+
+## M5 — Papan Tugas (26 Nov 2026)
+
+**Layar:** papan tugas 3 kolom di tablet/desktop (T09 / desktop: *Belum Dikerjakan*, *Sedang Dikerjakan*, *Selesai*),
+3 tab status di ponsel (M09), serta modal *Tambah Tugas*.
+
+**Keputusan teknis:**
+- **Satu pohon DOM untuk 3 tab ponsel & 3 kolom tablet/desktop**: ketiga kolom dirender sekali di dalam `grid md:grid-cols-3`.
+  Di ponsel (`< md`), bar tab (`?tab=belum|sedang|selesai`) menampilkan hanya kolom aktif (`flex`) dan menyembunyikan dua
+  kolom lainnya (`hidden md:flex`). Bila pengguna datang dari tautan notifikasi (`/tugas?sorot=<id>`) tanpa `?tab=`,
+  tab aktif otomatis menyesuaikan status tugas yang disorot dan kartunya diberi cincin sorotan (`ring-3 ring-brand`).
+- **Pindah status langsung di kartu**: setiap kartu tugas menyediakan tombol aksi sesuai kolomnya (*Mulai Kerjakan*,
+  *Tandai Selesai*, *← Belum*, *← Sedang Dikerjakan*) yang memanggil Server Action `pindahStatusTugas`.
+- **Relasi ganda ke `anggota`**: tabel `tugas` memiliki dua kunci asing ke `anggota` (`ditugaskan_ke` dan `dibuat_oleh`),
+  sehingga kueri PostgREST menyebutkan relasi secara eksplisit (`ditugaskan:anggota!ditugaskan_ke(...)` dan
+  `pembuat:anggota!dibuat_oleh(...)`).
+
+**Uji:** **11 uji ujung ke ujung (E2E)** di peramban: tampilan papan 3 kolom (6 tugas awal terbagi 2-2-2 beserta hitungan
+`1 tugas saya belum selesai`), filter *Tugas Saya*, filter *Penting*, filter dropdown *Kegiatan* (`Pelatihan 2026`),
+*hapus filter*, pencarian kata kunci (`Audit`), validasi modal *Tambah Tugas* (tombol simpan nonaktif → aktif → tambah
+tugas baru untuk Dimas), pindah status berurutan (*Belum Dikerjakan* → *Sedang Dikerjakan* → *Selesai* → *Sedang Dikerjakan*),
+sorotan `?sorot=1`, serta verifikasi di database bahwa trigger otomatis membuat tepat 1 notifikasi tugas baru untuk Dimas
+dan perpindahan status tidak menambah notifikasi duplikat. Data uji dibersihkan sesudah pengujian.
+
+**Jebakan:**
+1. Menghapus `.next/dev` saat proses `next dev` sedang menyala membuat *worker* SSR mempertahankan evaluasi modul lama
+   `src/lib/konstanta.ts` di memori (`require.cache`), sehingga ekspor baru di berkas itu terbaca `undefined` saat SSR.
+   Meletakkan konstanta status tugas di modul baru `src/app/(app)/tugas/status.ts` membuat *worker* SSR memuatnya bersih.
+
+## M6 — Notifikasi (26 Nov 2026)
+
+**Layar:** daftar notifikasi (M10 / T10 / desktop) serta badge angka belum dibaca pada ikon bel di App Bar / Top Bar.
+
+**Keputusan teknis:**
+- **Ikon bel tanpa titik merah statis (`notif-28-polos.svg` & `notif-32-polos.svg`)**: SVG bawaan dari Figma
+  (`notif-28.svg` / `notif-32.svg`) memuat elemen `<circle fill="#EB5757"/>` yang tertanam permanen, sehingga titik merah
+  akan tetap terlihat meski semua notifikasi sudah dibaca. Dibuat varian SVG bel polos dari path yang sama, lalu badge
+  merah dengan angka jumlah belum dibaca (`belumDibaca`) dirender secara dinamis di `AppShell` hanya ketika `belumDibaca > 0`.
+- **Hak akses kolom `dibaca_pada`**: sesuai kebijakan `0002_hak_akses.sql` (`grant update (dibaca_pada) on public.notifikasi`),
+  Server Action `tandaiNotifikasiDibaca` dan `tandaiSemuaNotifikasiDibaca` hanya mengirim kolom `{ dibaca_pada }` pada
+  payload `UPDATE`, lalu memanggil `revalidatePath("/", "layout")` agar badge angka pada bel di header langsung diperbarui.
+- **Tandai otomatis saat membuka tujuan**: menekan judul notifikasi atau tombol *Buka* pada notifikasi yang belum dibaca
+  akan menandainya sudah dibaca terlebih dahulu sebelum berpindah ke `tautan` tujuan (`/pengumuman/<id>`, `/tugas?sorot=<id>`,
+  atau `/dokumen/<id>`).
+
+**Uji:** **11 uji ujung ke ujung (E2E)** di peramban: badge angka `4` pada ikon bel di header (`Notifikasi (4 belum dibaca)`),
+navigasi ke `/notifikasi`, daftar 7 notifikasi hasil trigger DB (4 *Belum Dibaca*, 3 *Sudah Dibaca*), filter *Belum Dibaca* (4),
+*Sudah Dibaca* (3), *Pengumuman* (4), *Tugas* (1), *Dokumen* (2), *hapus filter*, tombol *Tandai Dibaca* pada satu kartu
+(mengubah badge bel dari `4` ke `3`), tombol *Tandai Semua Sudah Dibaca* (mengubah seluruh 7 kartu menjadi *Sudah Dibaca*
+dan menghilangkan badge merah pada bel), serta tombol *Buka* pada notifikasi tugas yang mengarahkan ke `/tugas?sorot=1`
+dengan kartu `#tugas-1` tersorot. Status belum dibaca pada data seed dipulihkan kembali sesudah pengujian.
+
+## M7 — Beranda & Pencarian Terpadu (26 Nov 2026)
+
+**Layar:** Beranda (`/`, M02 / T02 / desktop dua kolom `xl:grid-cols-12`) memakai data asli dari Supabase, halaman
+pencarian terpadu (`/cari?q=...`), serta penghapusan berkas data sementara `src/lib/contoh.ts`.
+
+**Keputusan teknis:**
+- **Beranda data asli & tata letak responsif 3 breakpoint**: mengambil `daftarKegiatan()`, `daftarPengumuman({})`, dan
+  `daftarTugas({ filter: "saya" })` secara paralel di server. Di ponsel (`< md`) kegiatan tampil sebagai chip geser di atas
+  2 pengumuman terbaru; di tablet (`md`) kartu kegiatan tampil di antara 3 pengumuman terbaru dan *Tugas saya*; di desktop
+  (`xl`) *Pengumuman terbaru* (7 kolom) dan *Tugas saya* (5 kolom) berdampingan dua kolom di atas baris kartu kegiatan.
+- **Tautan *Tugas saya* di Beranda**: diarahkan ke `/tugas?sorot=<id>` (sama dengan format tautan trigger notifikasi tugas),
+  menggantikan tautan placeholder `/tugas/upload-lpj` dari M0.
+- **Pencarian terpadu (`/cari?q=...`)**: sasaran bawaan `KolomCari` (`action="/cari"`) kini mencari kata kunci secara paralel
+  pada keempat entitas (Kegiatan, Dokumen, Pengumuman, dan Tugas) dengan tetap menegakkan RLS per anggota.
+
+**Uji:** **10 uji ujung ke ujung (E2E)** di peramban: Beranda menampilkan 3 pengumuman terbaru dari database beserta badge
+status konfirmasi aslinya, *Tugas saya* menampilkan tugas aktif milik Salsa (`Upload LPJ Seminar 2026`), bagian *Kegiatan*
+menampilkan 3 kegiatan 2026 + *Lihat semua*, klik pengumuman dari Beranda membuka `/pengumuman/4`, klik tugas dari Beranda
+membuka `/tugas?sorot=1` dengan kartu tersorot, klik kegiatan membuka `/dokumen?kegiatan=seminar-2026`, pencarian `Seminar`
+dari Beranda mengarah ke `/cari?q=Seminar` dan menampilkan `8 hasil ditemukan (2 dokumen · 1 pengumuman · 4 tugas · 1 kegiatan)`,
+klik dokumen hasil pencarian membuka `/dokumen/1`, pencarian kosong (`tidak-ada-xyz`) menampilkan keadaan kosong, serta
+pencarian `pengurus` menghasilkan `0 hasil` bagi Salsa (membuktikan RLS tetap berlaku di pencarian terpadu).
+
+## M8 — Uji Responsif Ponsel & Kesiapan Deploy Vercel (26 Nov 2026)
+
+**Uji responsif ponsel (`390 × 844`, di bawah breakpoint `md` 768 px — 5 skenario E2E lulus):**
+1. **Viewport ponsel (`390 × 844`)**: aturan `@media (min-width: 768px)` nonaktif, sehingga tampilan mengikuti frame `M01`–`M10` Figma.
+2. **Beranda Ponsel (`M02`)**: *Mobile App Bar* (`ORBIT` di kiri, bel notifikasi dengan badge angka `4` dan avatar di kanan)
+   serta *Mobile Bottom Nav* (4 tab: *Beranda*, *Dokumen*, *Pengumuman*, *Tugas*) tampil tetap di atas dan bawah layar;
+   chip kegiatan dapat digeser mendatar di bawah kolom pencarian; *Pengumuman terbaru* menampilkan tepat 2 kartu (kartu ke-3
+   disembunyikan lewat `hidden md:block`).
+3. **Navigasi Bottom Nav ke Dokumen (`M03`) & Pengumuman (`M06`)**: mengetuk tab *Dokumen* menampilkan judul ponsel +
+   tombol *Upload* serta daftar kartu satu kolom (tabel desktop disembunyikan); mengetuk tab *Pengumuman* menampilkan judul
+   ponsel + tombol *+ Buat* serta kartu pengumuman vertikal.
+4. **Papan Tugas 3 Tab Ponsel (`M09`)**: mengetuk tab *Tugas* menampilkan `role="tablist"` berisi 3 tab status
+   (*Belum*, *Sedang*, *Selesai*). Hanya satu kolom status yang tampil pada satu waktu sesuai tab yang dipilih, dan mengetuk
+   masing-masing tab berpindah antar kolom dengan mulus.
+5. **Verifikasi Production Build (`next build`)**: seluruh 13 rute aplikasi (`/`, `/_not-found`, `/cari`, `/dokumen`,
+   `/dokumen/[id]`, `/dokumen/unggah`, `/login`, `/notifikasi`, `/pengumuman`, `/pengumuman/[id]`, `/pengumuman/buat`,
+   `/profil`, `/tugas`) beserta `Proxy (Middleware)` berhasil dikompilasi dan lolos pemeriksaan tipe TypeScript.
+
+**Langkah Deploy ke Vercel:**
+1. Unggah (*push*) repositori ke GitHub, lalu impor proyek di dashboard Vercel.
+2. Tambahkan dua variabel lingkungan (*Environment Variables*) di pengaturan proyek Vercel (ambil dari `.env.local`;
+   `DATABASE_URL` **tidak** diperlukan di Vercel karena hanya dipakai skrip migrasi/seed lokal):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+3. Klik **Deploy**.
+
+---
+
+## M9 — Ringkasan Eksekutif untuk Presentasi UAS UI/UX
+
+Bagian ini merangkum keseluruhan perjalanan dari desain Figma ke aplikasi web penuh (**ORBIT**) sebagai bahan
+presentasi UAS UI/UX (Kamis, 3 Des 2026) dan pengumpulan dokumen (5 Des 2026).
+
+### 1. Dari Usability Testing (SUS v1 = 49,2) ke Kode Aplikasi (Iterasi v2)
+
+Enam temuan utama usability testing pada prototipe v1 diterjemahkan langsung ke antarmuka **dan** skema database v2:
+
+| Kode | Masalah pada v1 (SUS 49,2) | Perbaikan Desain v2 & Implementasi di Kode ORBIT |
+|---|---|---|
+| **T1** | Label status dokumen *"Aktif / Kedaluwarsa"* membingungkan | Diganti enum `berlaku` / `arsip` (`BadgeStatus` hijau **Berlaku** & kuning **Arsip**), dilengkapi komponen `Keterangan` berikon info di daftar maupun detail dokumen. |
+| **T2** | Tombol *"Ganti Berkas"* membuat pengguna takut berkas lama terhapus | Diganti tombol & modal `<dialog>` **"Unggah Versi Baru"** yang menegaskan versi lama tetap tersimpan, didukung tabel `dokumen_versi`, fungsi transaksi `tambah_versi()`, dan daftar **Riwayat versi**. |
+| **T3** | Salah klik terbanyak terjadi di layar unggah berkas | Form unggah (`/dokumen/unggah`) dipecah menjadi **Langkah 1 · Pilih berkas** dan **Langkah 2 · Lengkapi detail**; kolom wajib bertanda `*`; tombol *Unggah Berkas* nonaktif disertai kalimat yang menyebut apa yang masih kurang. |
+| **T4** | Pengumuman penting / yang belum dikonfirmasi tidak langsung ditemukan | Tabel `pengumuman_baca` mencatat konfirmasi per anggota; halaman `/pengumuman` menampilkan ringkasan `N perlu konfirmasi` serta chip filter cepat (*Semua*, *Perlu Konfirmasi*, *Sudah Dibaca*, *Penting*, *Divisi / Pengurus Inti*). |
+| **T5** | Sasaran sentuh tombol terlalu kecil di ponsel (44 px) | Utilitas `@utility tombol` di `src/app/globals.css` dinaikkan menjadi tinggi **52 px** (`px-6 py-3 text-body`). |
+| **T6** | Pengguna bertanya-tanya mengapa tidak cukup memakai Google Drive saja | Ditambahkan penjelasan nilai tambah ORBIT di halaman login (`/login`), serta struktur folder kegiatan + status berlaku + riwayat versi + konfirmasi baca + papan tugas yang terintegrasi. |
+
+### 2. Arsitektur Full-Stack & Keamanan (Nilai Tambah Tertinggi UAS)
+
+- **Satu Kode, Tiga Ukuran Layar**: ponsel `< 768 px` (`M01`–`M10` dengan *Mobile App Bar* + *Bottom Nav* + 3 tab tugas),
+  tablet `≥ 768 px` (`T01`–`T10` dengan *Top Bar* + kartu 2 kolom + papan Kanban 3 kolom), dan desktop `≥ 1280 px`
+  (`01`–`21` dengan tabel dokumen, panel informasi samping, dan Beranda dua kolom).
+- **Proteksi Tiga Lapis**:
+  1. `src/proxy.ts` (Next.js 16 Proxy): menyegarkan sesi JWT Supabase dan mengalihkan tamu ke `/login?next=...`.
+  2. `src/lib/auth.ts` (`anggotaSaya()`): memastikan akun Auth terdaftar di tabel `public.anggota`; akun luar yang tidak
+     terdaftar ditahan di layar *"Akun belum terdaftar"*.
+  3. **Row Level Security (RLS) Postgres** (`0002_hak_akses.sql`): menegakkan hak akses berbasis keanggotaan dan sasaran
+     pengumuman (`semua`, `pengurus_inti`, `divisi`) langsung di tingkat database.
+- **Otomasi Trigger Database** (`0003_otomasi.sql`): notifikasi dibuat otomatis oleh trigger Postgres saat ada pengumuman
+  baru, tugas ditugaskan/dipindah, atau dokumen diperbarui ke versi ≥ 2—mustahil terlewat dari jalur mana pun.
+
+### 3. Rekapitulasi Pengujian
+
+| Lapisan Pengujian | Jumlah | Cakupan |
+|---|---|---|
+| **Unit Test (Vitest)** | **12 lulus** | Format tanggal zona waktu WIB, perhitungan sisa hari tenggat, format ukuran berkas, label pengirim & penerima, sanitasi & validasi berkas unggahan (`npm test`). |
+| **Uji Skenario Database (SQL)** | **32 lulus** | RLS akun luar & anon, visibilitas pengumuman per divisi/pengurus inti, konfirmasi baca, fungsi `statistik_pengumuman`, trigger notifikasi otomatis, penomoran versi dokumen (`npm run db:test`). |
+| **Uji Ujung ke Ujung / E2E (Peramban)** | **77 lulus** | M2 Login & Proteksi (7) + M3 Dokumen & Storage (20) + M4 Pengumuman & Konfirmasi (13) + M5 Papan Tugas (11) + M6 Notifikasi & Badge Bel (11) + M7 Beranda & Pencarian Terpadu (10) + M8 Responsif Ponsel 390×844 (5). |
+
+### 4. Panduan Alur Demo Saat Presentasi
+
+1. **Login (`/login`)**: tunjukkan teks nilai tambah T6, klik *"Masuk dengan akun kampus"*, masuk sebagai **`salsa@orbit.demo`**
+   (Anggota Divisi Acara, sandi: `orbit-demo-2026`).
+2. **Beranda (`/`) & Pencarian (`/cari`)**: tunjukkan ringkasan pengumuman terbaru, tugas aktif Salsa, pintasan kegiatan,
+   serta pencarian lintas fitur (mis. ketik `"Seminar"`).
+3. **Dokumen (`/dokumen`)**: tunjukkan keterangan arti status **Berlaku / Arsip** (T1), filter *Kegiatan / Jenis / Tahun*,
+   buka **Proposal seminar** (`/dokumen/1`) untuk melihat pratinjau PDF, **Riwayat versi** (v1 & v2), modal
+   **Unggah Versi Baru** (T2), serta form **Upload Berkas** 2 langkah (T3).
+4. **Pengumuman (`/pengumuman`)**: tunjukkan ringkasan `2 perlu konfirmasi` dan filter chip (T4), buka **Rapat Evaluasi Kegiatan**
+   (`/pengumuman/4`), lihat tautan dokumen terkait, dan tekan tombol **"Sudah dibaca"**.
+5. **Papan Tugas (`/tugas`)**: tunjukkan papan 3 kolom (*Belum Dikerjakan*, *Sedang Dikerjakan*, *Selesai*) serta tampilan
+   3 tab saat layar diperkecil ke ukuran ponsel, filter *Tugas Saya*, tambah tugas lewat modal, dan pindah status tugas.
+6. **Notifikasi (`/notifikasi`)**: klik ikon bel ber-badge angka di kanan atas, tunjukkan notifikasi otomatis hasil trigger
+   database, filter per jenis, dan tombol *"Tandai Semua Sudah Dibaca"*.

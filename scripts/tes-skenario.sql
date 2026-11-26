@@ -98,6 +98,15 @@ select pg_temp.sebagai('fajar@orbit.demo');
 select pg_temp.harus('pembuat melihat siapa yang sudah konfirmasi',
   exists (select 1 from public.pengumuman_baca where anggota_id = 'a0000000-0000-4000-8000-000000000005'));
 
+-- 4b. Statistik konfirmasi baca: jumlah terlihat oleh penerima, tertutup untuk yang tak berhak
+select pg_temp.sebagai('salsa@orbit.demo');
+select pg_temp.harus('Salsa melihat hitungan konfirmasi pengumuman divisinya (1/1)',
+  exists (select 1 from public.statistik_pengumuman(array[current_setting('uji.id_acara')::bigint])
+          where jumlah_baca = 1 and total_penerima = 1));
+select pg_temp.sebagai('dimas@orbit.demo');
+select pg_temp.harus('Dimas tidak mendapat statistik pengumuman divisi Acara',
+  not exists (select 1 from public.statistik_pengumuman(array[current_setting('uji.id_acara')::bigint])));
+
 -- 5. Pengumuman baru -> notifikasi otomatis ke penerima saja
 select pg_temp.sebagai('hafidz@orbit.demo');
 insert into public.pengumuman (judul, isi, penerima, dibuat_oleh)

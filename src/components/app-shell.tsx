@@ -10,9 +10,14 @@ import { MENU, aktif } from "./navigasi";
  *  - ponsel (< md): "Mobile/App Bar" (64 px) di atas + "Mobile/Bottom Nav" (72 px) di bawah
  *  - tablet/desktop (>= md): "Top Bar" (84 px) dengan Nav Link + indikator 3 px
  */
-export function AppShell({ children, adaNotif }: { children: React.ReactNode; adaNotif: boolean }) {
+export function AppShell({ children, belumDibaca }: { children: React.ReactNode; belumDibaca: number }) {
   const pathname = usePathname();
-  const notif = { href: "/notifikasi", label: adaNotif ? "Notifikasi (ada yang belum dibaca)" : "Notifikasi" };
+  const adaNotif = belumDibaca > 0;
+  const diNotif = pathname === "/notifikasi" || pathname.startsWith("/notifikasi/");
+  const notif = {
+    href: "/notifikasi",
+    label: adaNotif ? `Notifikasi (${belumDibaca} belum dibaca)` : "Notifikasi",
+  };
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -20,8 +25,19 @@ export function AppShell({ children, adaNotif }: { children: React.ReactNode; ad
       <header className="sticky top-0 z-20 flex h-16 items-center justify-between bg-brand px-4 py-2 md:hidden">
         <Link href="/" className="text-logo text-ink">ORBIT</Link>
         <div className="flex items-center gap-4">
-          <Link href={notif.href} aria-label={notif.label} className="relative size-7">
-            <Image src="/ikon/notif-28.svg" alt="" width={28} height={28} />
+          <Link
+            href={notif.href}
+            aria-label={notif.label}
+            aria-current={diNotif ? "page" : undefined}
+            className="relative size-7">
+            <Image src="/ikon/notif-28-polos.svg" alt="" width={28} height={28} />
+            {adaNotif && (
+              <span
+                aria-hidden
+                className="absolute -right-1.5 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[12px] leading-none text-ink">
+                {belumDibaca}
+              </span>
+            )}
           </Link>
           <Avatar ukuran="size-9" />
         </div>
@@ -45,8 +61,19 @@ export function AppShell({ children, adaNotif }: { children: React.ReactNode; ad
           })}
         </nav>
         <div className="flex items-center gap-5">
-          <Link href={notif.href} aria-label={notif.label} className="relative size-8">
-            <Image src="/ikon/notif-32.svg" alt="" width={32} height={32} />
+          <Link
+            href={notif.href}
+            aria-label={notif.label}
+            aria-current={diNotif ? "page" : undefined}
+            className="relative size-8">
+            <Image src="/ikon/notif-32-polos.svg" alt="" width={32} height={32} />
+            {adaNotif && (
+              <span
+                aria-hidden
+                className="absolute -right-1.5 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[12px] leading-none text-ink">
+                {belumDibaca}
+              </span>
+            )}
           </Link>
           <Avatar ukuran="" />
         </div>

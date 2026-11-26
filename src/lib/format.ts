@@ -71,3 +71,15 @@ export function ukuranBerkas(byte: number): string {
 export function namaDepan(nama: string): string {
   return nama.trim().split(/\s+/)[0] ?? nama;
 }
+
+/** Label pengirim pengumuman (desain: "Ketua", "Bendahara", "Divisi Acara"). */
+export function labelPengirim(a: { pengurus_inti: boolean; jabatan: string; divisi: string }): string {
+  return a.pengurus_inti ? a.jabatan : `Divisi ${a.divisi}`;
+}
+
+/** Label sasaran penerima pengumuman ("Semua anggota", "Pengurus inti", "Divisi Acara"). */
+export function labelPenerima(penerima: "semua" | "pengurus_inti" | "divisi", divisi?: string | null): string {
+  if (penerima === "pengurus_inti") return "Pengurus inti";
+  if (penerima === "divisi" && divisi) return `Divisi ${divisi}`;
+  return "Semua anggota";
+}

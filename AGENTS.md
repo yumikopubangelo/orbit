@@ -75,6 +75,7 @@ Akun demo (fiktif): `salsa@orbit.demo` (anggota Divisi Acara, akun utama demo), 
 - **Rahasia**: `.env.local` (URL Supabase, publishable key, `DATABASE_URL`) tidak boleh di-commit atau ditampilkan.
   `DATABASE_URL` memakai *Session pooler* (`aws-0-ap-southeast-2`), karena jaringan pengembang tanpa IPv6.
 - **Database lokal = database produksi** (satu proyek Supabase). Data uji harus dibersihkan sesudah uji.
+- **Wajib uji E2E**: setiap selesai membuat fitur, selalu jalankan uji ujung ke ujung (E2E) di peramban, lalu bersihkan data uji.
 - Hak akses ditegakkan di database (RLS berbasis keanggotaan), bukan hanya di halaman. Notifikasi dibuat oleh
   trigger database. Fitur baru yang menyentuh data = migrasi baru + uji di `scripts/tes-skenario.sql`.
 - Setiap milestone: perbarui `PROSES.md` (keputusan, jebakan, hasil uji) dan tabel milestone di bawah.
@@ -103,13 +104,19 @@ src/
     globals.css        # token desain (@theme), utilitas tombol & masukan
     login/             # M01/T01/01: page.tsx, form-kampus.tsx (email+sandi), actions.ts (login/logout)
     (app)/             # halaman setelah login; layout.tsx = anggotaSaya() + hitung notif + AppShell
-      page.tsx         # Beranda (M02/T02)
+      page.tsx         # Beranda (M02/T02/desktop 2 kolom: data asli pengumuman, kegiatan, tugas saya)
+      cari/            # page.tsx pencarian terpadu (/cari?q=...) lintas kegiatan, dokumen, pengumuman, tugas
       profil/          # profil + Keluar (tak ada di Figma)
       dokumen/         # page.tsx daftar (kartu/tabel, ChipFilter), [id]/ detail + versi-baru.tsx (dialog),
                        # unggah/ (form 2 langkah), actions.ts (buatDokumen, tambahVersi)
+      pengumuman/      # page.tsx daftar + filter chip, [id]/ detail + tombol-konfirmasi.tsx ("Sudah dibaca"),
+                       # buat/ (form buat pengumuman), actions.ts (buatPengumuman, konfirmasiBaca)
+      tugas/           # page.tsx papan 3 kolom / 3 tab ponsel, kartu-tugas.tsx (pindah status),
+                       # tambah-tugas.tsx (dialog), actions.ts (tambahTugas, pindahStatusTugas), status.ts
+      notifikasi/      # page.tsx daftar + filter chip, kartu-notifikasi.tsx (tandai satu/semua), actions.ts
   components/
     navigasi.ts        # daftar menu (satu sumber) + aktif()
-    app-shell.tsx      # app bar + bottom nav (ponsel), top bar (tablet/desktop)
+    app-shell.tsx      # app bar + bottom nav (ponsel), top bar (tablet/desktop), badge belum dibaca di bel
     ui.tsx             # Badge(+BadgeStatus), JudulBagian, KolomCari, Chip, KartuDaftar, KartuKegiatan,
                        # Breadcrumb, InfoBaris, Keterangan
     filter.tsx         # ChipFilter (<details>, tanpa JS)
@@ -118,13 +125,15 @@ src/
     auth.ts            # anggotaSaya() (cache per request), wajibAnggota()
     supabase/          # server.ts (klien per request), proxy.ts (updateSession), browser.ts (HANYA unggah Storage)
     dokumen.ts         # kueri daftar/detail + URL bertanda tangan
-    konstanta.ts       # JENIS, STATUS_DOKUMEN, folderUntuk, BERKAS_DIIZINKAN, ORGANISASI
-    format.ts          # tanggal WIB, sisa waktu, ukuran berkas (+ .test.ts)
+    pengumuman.ts      # kueri daftar/detail pengumuman + statistik konfirmasi baca
+    tugas.ts           # kueri papan tugas per status + daftar anggota
+    notifikasi.ts      # kueri daftar notifikasi + hitungan belum dibaca
+    konstanta.ts       # JENIS, STATUS_DOKUMEN, folderUntuk, BERKAS_DIIZINKAN, ORGANISASI, PENERIMA_PENGUMUMAN
+    format.ts          # tanggal WIB, sisa waktu, ukuran berkas, labelPengirim/labelPenerima (+ .test.ts)
     unggah.ts          # cekBerkas, namaAman, tipeBerkas (+ .test.ts)
-    contoh.ts          # DATA CONTOH SEMENTARA (Beranda), dihapus di M7
 public/ikon/           # aset SVG dari Figma
 scripts/               # db.mjs (migrate/seed/test/reset), tes-skenario.sql (uji RLS/trigger), seed-berkas.mjs
-supabase/              # migrations/0001-0007, seed.sql (akun demo), reset.sql
+supabase/              # migrations/0001-0008, seed.sql (akun demo), reset.sql
 ```
 
 ## Rencana milestone
@@ -135,9 +144,9 @@ supabase/              # migrations/0001-0007, seed.sql (akun demo), reset.sql
 | M1 | Skema Supabase, RLS berbasis keanggotaan, trigger notifikasi, Storage, seed, uji DB — **selesai** |
 | M2 | Login (M01/T01/01) + proteksi halaman + profil, 7 uji E2E — **selesai** |
 | M3 | Dokumen: daftar + filter, detail, unggah 2 langkah, versi baru, Storage; 20 uji E2E — **selesai** |
-| M4 | Pengumuman: daftar + filter, detail + konfirmasi "Sudah dibaca", buat pengumuman |
-| M5 | Papan tugas (3 kolom / tab di ponsel), tambah & pindah status |
-| M6 | Notifikasi (dibuat otomatis oleh trigger DB) + badge belum dibaca di bel |
-| M7 | Beranda & pencarian memakai data asli |
-| M8 | Deploy Vercel + uji di ponsel |
-| M9 | Ringkasan untuk presentasi (PROSES.md) |
+| M4 | Pengumuman: daftar + filter, detail + konfirmasi "Sudah dibaca", buat pengumuman; 13 uji E2E — **selesai** |
+| M5 | Papan tugas (3 kolom / tab di ponsel), tambah & pindah status; 11 uji E2E — **selesai** |
+| M6 | Notifikasi (dibuat otomatis oleh trigger DB) + badge belum dibaca di bel; 11 uji E2E — **selesai** |
+| M7 | Beranda & pencarian memakai data asli (`contoh.ts` dihapus); 10 uji E2E — **selesai** |
+| M8 | Siap deploy Vercel (`next build` bersih) + 5 uji E2E responsif ponsel (`390×844`, M02–M09) — **selesai** |
+| M9 | Ringkasan untuk presentasi (`PROSES.md`) — **selesai** |

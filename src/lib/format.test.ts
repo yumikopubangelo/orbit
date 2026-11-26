@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { namaDepan, selisihHari, sisaWaktu, tanggalPanjang, tanggalPendek, tanggalTanpaTahun, tenggatPendek, ukuranBerkas } from "./format";
+import { labelPenerima, labelPengirim, namaDepan, selisihHari, sisaWaktu, tanggalPanjang, tanggalPendek, tanggalTanpaTahun, tenggatPendek, ukuranBerkas } from "./format";
 
 describe("tanggal (WIB)", () => {
   it("format pendek & panjang sesuai desain", () => {
@@ -38,5 +38,12 @@ describe("lain-lain", () => {
   it("nama depan untuk kolom Author", () => {
     expect(namaDepan("Hafidz Ramadhan")).toBe("Hafidz");
     expect(namaDepan("  Salsa  Aulia ")).toBe("Salsa");
+  });
+  it("label pengirim & penerima pengumuman", () => {
+    expect(labelPengirim({ pengurus_inti: true, jabatan: "Ketua", divisi: "Inti" })).toBe("Ketua");
+    expect(labelPengirim({ pengurus_inti: false, jabatan: "Koordinator Acara", divisi: "Acara" })).toBe("Divisi Acara");
+    expect(labelPenerima("semua")).toBe("Semua anggota");
+    expect(labelPenerima("pengurus_inti")).toBe("Pengurus inti");
+    expect(labelPenerima("divisi", "Acara")).toBe("Divisi Acara");
   });
 });

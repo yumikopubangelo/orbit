@@ -32,3 +32,27 @@ export const BERKAS_DIIZINKAN: Record<string, string> = {
 };
 export const UKURAN_MAKS = 10 * 1024 * 1024;
 export const BUCKET = "dokumen";
+
+export type TingkatPengumuman = "biasa" | "penting";
+export type PenerimaPengumuman = "semua" | "pengurus_inti" | "divisi";
+
+export const TINGKAT_PENGUMUMAN: { nilai: TingkatPengumuman; label: string }[] = [
+  { nilai: "biasa", label: "Biasa" },
+  { nilai: "penting", label: "Penting" },
+];
+
+export const PENERIMA_PENGUMUMAN: { nilai: PenerimaPengumuman; label: string }[] = [
+  { nilai: "semua", label: "Semua anggota" },
+  { nilai: "divisi", label: "Divisi tertentu" },
+  { nilai: "pengurus_inti", label: "Pengurus inti" },
+];
+
+export const DIVISI_PILIHAN = ["Acara", "Humas"] as const;
+
+export type StatusTugas = "belum" | "sedang" | "selesai";
+
+export const STATUS_TUGAS: { nilai: StatusTugas; label: string; singkat: string }[] = [
+  { nilai: "belum", label: "Belum Dikerjakan", singkat: "Belum" },
+  { nilai: "sedang", label: "Sedang Dikerjakan", singkat: "Sedang" },
+  { nilai: "selesai", label: "Selesai", singkat: "Selesai" },
+];

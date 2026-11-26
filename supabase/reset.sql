@@ -11,7 +11,9 @@ drop table if exists public.notifikasi, public.pengumuman_baca, public.pengumuma
 
 drop function if exists public.saya_anggota(), public.boleh_lihat_pengumuman(public.penerima_pengumuman, text, uuid),
   public.tanggal_pendek(date), public.sentuh_updated_at(), public.notif_pengumuman_baru(), public.notif_tugas(),
-  public.notif_versi_baru(), public.tambah_versi(bigint, text, text, bigint, text, text) cascade;
+  public.notif_versi_baru(), public.tambah_versi(bigint, text, text, bigint, text, text),
+  public.buat_dokumen(text, public.jenis_dokumen, bigint, text, text, text, text, bigint, text),
+  public.statistik_pengumuman(bigint[]) cascade;
 drop function if exists public.label_pengirim cascade;
 
 drop type if exists public.jenis_dokumen, public.status_dokumen, public.tingkat_pengumuman,

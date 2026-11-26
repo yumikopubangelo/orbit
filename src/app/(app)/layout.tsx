@@ -15,7 +15,7 @@ export default async function LayoutAplikasi({ children }: LayoutProps<"/">) {
     .select("id", { count: "exact", head: true })
     .is("dibaca_pada", null);
 
-  return <AppShell adaNotif={(count ?? 0) > 0}>{children}</AppShell>;
+  return <AppShell belumDibaca={count ?? 0}>{children}</AppShell>;
 }
 
 /** Akun Auth sah tapi tak punya baris anggota (mis. mendaftar sendiri): RLS memberi 0 data. */
