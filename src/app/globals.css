@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/*
+ * Token desain ORBIT — diambil dari variabel Figma (file "Wireframe", halaman
+ * Prototype - Responsive). Nama Figma di komentar supaya bisa ditelusuri balik.
+ * Satu tema saja (gelap di halaman, kartu terang), sama dengan desain.
+ */
+@theme {
+  /* Warna */
+  --color-page: #1e2235;      /* --color-bg-page      : latar halaman */
+  --color-brand: #7c9bff;     /* --color-bg-brand     : top bar, pill aktif, tombol utama */
+  --color-surface: #e8ebf7;   /* --color-bg-surface   : kartu pengumuman, avatar */
+  --color-neutral: #d5d9e8;   /* --color-bg-neutral   : filter chip */
+  --color-ink: #12152a;       /* --color-text-primary / --color-border-default / --color-bg-inverse */
+  --color-muted: #5b6178;     /* --color-text-muted   : keterangan, tab nonaktif */
+  --color-subtle: #c3c8da;    /* --color-border-subtle: garis atas bottom nav */
+  --color-danger: #eb5757;    /* --color-status-danger : badge merah = butuh tindakan */
+  --color-success: #3dbe7a;   /* --color-status-success: badge hijau = selesai/aktif */
+
+  /* Huruf: satu keluarga (IM Fell French Canon), dipasang di layout.tsx */
+  --font-sans: var(--font-orbit), Georgia, serif;
+
+  /* Skala teks Figma (ukuran / tinggi baris) */
+  --text-h2: 32px;            /* Heading/H2 */
+  --text-h2--line-height: 40px;
+  --text-title: 24px;         /* Title/Large */
+  --text-title--line-height: 32px;
+  --text-body: 20px;          /* Body/Regular */
+  --text-body--line-height: 28px;
+  --text-caption: 18px;       /* Caption/Regular */
+  --text-caption--line-height: 24px;
+  --text-nav: 13px;           /* label bottom nav */
+  --text-nav--line-height: 22px;
+  --text-logo: 28px;          /* "ORBIT" di app bar ponsel */
+
+  /* Sudut: --radius-lg Figma = 15px. Jarak memakai skala bawaan Tailwind
+     (1 = 4px, 2 = 8px, 4 = 16px, 6 = 24px, 8 = 32px) = --spacing-xs..xl Figma. */
+  --radius-kartu: 15px;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Fokus keyboard terlihat di latar gelap maupun terang. */
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
