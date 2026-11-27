@@ -363,3 +363,17 @@ Enam temuan utama usability testing pada prototipe v1 diterjemahkan langsung ke 
    3 tab saat layar diperkecil ke ukuran ponsel, filter *Tugas Saya*, tambah tugas lewat modal, dan pindah status tugas.
 6. **Notifikasi (`/notifikasi`)**: klik ikon bel ber-badge angka di kanan atas, tunjukkan notifikasi otomatis hasil trigger
    database, filter per jenis, dan tombol *"Tandai Semua Sudah Dibaca"*.
+
+---
+
+## Tambahan Pasca-M9 — Integrasi Logo Resmi ORBIT
+
+- **Masalah latar putih**: berkas logo sumber (`1024×1024` PNG) memiliki latar putih pekat (`#FFFFFF`), yang akan tampak sebagai kotak putih di atas latar halaman gelap (`#1e2235`) maupun biru utama (`#7c9bff`). Selain itu, cincin ungu muda (`#B586EF`) tidak boleh memakai rumus alfa naif global agar bagian dalamnya tetap `100%` pekat (`alpha = 255`).
+- **Solusi ekstraksi**: pemisahan alfa tepi (*edge color unmixing*) terhadap `#FFFFFF` mempertahankan seluruh piksel interior `100%` pekat sekaligus menghapus halo putih pada piksel anti-alias tepi. Dihasilkan tiga aset transparan:
+  - `public/logo-simbol.png` (`256×256` persegi 1:1 simbol tiga cincin saling mengait),
+  - `src/app/icon.png` (`128×128` untuk favicon tab peramban otomatis App Router),
+  - `public/logo-orbit.png` (`624×648` logo utuh beserta teks).
+- **Pemasangan antarmuka & kontras**:
+  - **Mobile App Bar & Desktop/Tablet Top Bar (`src/components/app-shell.tsx`)**: simbol logo ditempatkan di dalam lencana bundar `bg-surface` (`#e8ebf7`, serasi dengan komponen `Avatar` di sisi kanan) di sebelah tulisan `ORBIT` (pada tablet `md` teks `ORBIT` disembunyikan hingga `lg` agar empat menu navigasi tidak terpotong di lebar `768–834 px`).
+  - **Halaman Login (`src/app/login/page.tsx`)**: pada ponsel (`< md`) simbol `96×96` tampil langsung di atas latar gelap `#1e2235` di atas judul besar `ORBIT`; pada tablet/desktop (`>= md`) simbol tampil di dalam lencana bundar `bg-surface` di atas judul `Masuk ORBIT`.
+- **Verifikasi**: `tsc --noEmit` bersih, `eslint src` bersih, dan **4 skenario uji E2E peramban lulus** (favicon HTTP `200`, Beranda desktop `1280×800`, tablet `834×1000` & ponsel `390×844` tanpa overflow horizontal, serta Login desktop & ponsel; sesi demo dipulihkan ke `salsa@orbit.demo`).

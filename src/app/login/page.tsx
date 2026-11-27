@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { FormKampus } from "./form-kampus";
 
@@ -20,7 +21,8 @@ export default async function HalamanLogin({ searchParams }: PageProps<"/login">
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 py-4 md:gap-7 md:px-8 md:py-6">
-      <div className="flex w-full flex-col gap-4 md:hidden">
+      <div className="flex w-full flex-col items-center gap-3 md:hidden">
+        <Image src="/logo-simbol.png" alt="Logo ORBIT" width={96} height={96} priority />
         <p className="text-center text-display text-white">ORBIT</p>
         <p className="text-center text-body text-subtle">
           Satu tempat untuk dokumen dan pengumuman organisasi mahasiswa
@@ -29,6 +31,9 @@ export default async function HalamanLogin({ searchParams }: PageProps<"/login">
 
       <section aria-labelledby="judul-masuk"
         className="flex w-full flex-col items-stretch gap-3 rounded-kartu bg-white p-6 md:w-[560px] md:items-center md:gap-4 md:bg-brand md:p-12">
+        <span className="hidden items-center justify-center rounded-full bg-surface p-2.5 md:flex">
+          <Image src="/logo-simbol.png" alt="Logo ORBIT" width={68} height={68} priority />
+        </span>
         <h1 id="judul-masuk" className="text-title text-ink md:text-h1">
           <span className="md:hidden">Masuk ke ORBIT</span>
           <span className="hidden md:inline">Masuk ORBIT</span>

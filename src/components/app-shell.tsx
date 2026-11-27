@@ -23,7 +23,12 @@ export function AppShell({ children, belumDibaca }: { children: React.ReactNode;
     <div className="flex min-h-dvh flex-col">
       {/* Mobile/App Bar */}
       <header className="sticky top-0 z-20 flex h-16 items-center justify-between bg-brand px-4 py-2 md:hidden">
-        <Link href="/" className="text-logo text-ink">ORBIT</Link>
+        <Link href="/" className="flex items-center gap-2.5 text-logo text-ink">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface p-1">
+            <Image src="/logo-simbol.png" alt="" width={28} height={28} className="max-w-none" />
+          </span>
+          <span>ORBIT</span>
+        </Link>
         <div className="flex items-center gap-4">
           <Link
             href={notif.href}
@@ -45,21 +50,29 @@ export function AppShell({ children, belumDibaca }: { children: React.ReactNode;
 
       {/* Top Bar (tablet/desktop) */}
       <header className="sticky top-0 z-20 hidden h-[84px] items-center justify-between bg-brand px-6 py-4 md:flex">
-        <nav aria-label="Menu utama" className="flex items-start gap-6">
-          {MENU.map((m) => {
-            const on = aktif(pathname, m.href);
-            return (
-              <Link key={m.href} href={m.href} aria-current={on ? "page" : undefined}
-                className="flex flex-col items-center gap-1">
-                <span className="flex items-center gap-2">
-                  <Image src={m.ikonAtas} alt="" width={20} height={20} />
-                  <span className="text-title text-ink">{m.label}</span>
-                </span>
-                <span className={`h-[3px] w-full ${on ? "bg-ink" : ""}`} />
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="flex items-center gap-5 lg:gap-7">
+          <Link href="/" aria-label="ORBIT" className="flex shrink-0 items-center gap-2.5 text-logo text-ink">
+            <span className="flex shrink-0 items-center justify-center rounded-full bg-surface p-1.5">
+              <Image src="/logo-simbol.png" alt="" width={36} height={36} className="max-w-none" />
+            </span>
+            <span className="hidden lg:inline">ORBIT</span>
+          </Link>
+          <nav aria-label="Menu utama" className="flex items-start gap-4 lg:gap-6">
+            {MENU.map((m) => {
+              const on = aktif(pathname, m.href);
+              return (
+                <Link key={m.href} href={m.href} aria-current={on ? "page" : undefined}
+                  className="flex flex-col items-center gap-1">
+                  <span className="flex items-center gap-2">
+                    <Image src={m.ikonAtas} alt="" width={20} height={20} />
+                    <span className="text-title text-ink">{m.label}</span>
+                  </span>
+                  <span className={`h-[3px] w-full ${on ? "bg-ink" : ""}`} />
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
         <div className="flex items-center gap-5">
           <Link
             href={notif.href}

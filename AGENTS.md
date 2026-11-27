@@ -101,6 +101,7 @@ Akun demo (fiktif): `salsa@orbit.demo` (anggota Divisi Acara, akun utama demo), 
 src/
   app/
     layout.tsx         # huruf + metadata
+    icon.png           # favicon tab peramban (128x128 simbol logo ORBIT transparan)
     globals.css        # token desain (@theme), utilitas tombol & masukan
     login/             # M01/T01/01: page.tsx, form-kampus.tsx (email+sandi), actions.ts (login/logout)
     (app)/             # halaman setelah login; layout.tsx = anggotaSaya() + hitung notif + AppShell
@@ -131,7 +132,10 @@ src/
     konstanta.ts       # JENIS, STATUS_DOKUMEN, folderUntuk, BERKAS_DIIZINKAN, ORGANISASI, PENERIMA_PENGUMUMAN
     format.ts          # tanggal WIB, sisa waktu, ukuran berkas, labelPengirim/labelPenerima (+ .test.ts)
     unggah.ts          # cekBerkas, namaAman, tipeBerkas (+ .test.ts)
-public/ikon/           # aset SVG dari Figma
+public/
+  logo-simbol.png      # simbol 3 cincin ORBIT transparan (256x256, dipakai di App Bar, Top Bar, Login)
+  logo-orbit.png       # logo lengkap ORBIT transparan (simbol + teks)
+  ikon/                # aset SVG dari Figma
 scripts/               # db.mjs (migrate/seed/test/reset), tes-skenario.sql (uji RLS/trigger), seed-berkas.mjs
 supabase/              # migrations/0001-0008, seed.sql (akun demo), reset.sql
 ```
