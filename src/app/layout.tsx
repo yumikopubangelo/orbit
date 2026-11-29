@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "Satu tempat untuk dokumen dan pengumuman organisasi mahasiswa.",
 };
 
-export const viewport: Viewport = { themeColor: "#7c9bff" };
+export const viewport: Viewport = { themeColor: "#5bb5f5" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

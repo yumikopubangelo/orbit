@@ -6,16 +6,16 @@
  * Satu tema saja (gelap di halaman, kartu terang), sama dengan desain.
  */
 @theme {
-  /* Warna */
-  --color-page: #1e2235;      /* --color-bg-page      : latar halaman */
-  --color-brand: #7c9bff;     /* --color-bg-brand     : top bar, pill aktif, tombol utama */
-  --color-surface: #e8ebf7;   /* --color-bg-surface   : kartu pengumuman, avatar */
-  --color-neutral: #d5d9e8;   /* --color-bg-neutral   : filter chip */
-  --color-ink: #12152a;       /* --color-text-primary / --color-border-default / --color-bg-inverse */
-  --color-muted: #5b6178;     /* --color-text-muted   : keterangan, tab nonaktif */
-  --color-subtle: #c3c8da;    /* --color-border-subtle: garis atas bottom nav */
+  /* Warna — disesuaikan ke palet biru royal, biru langit, dan biru es */
+  --color-page: #0c2d72;      /* --color-bg-page      : latar halaman biru tua/royal */
+  --color-brand: #5bb5f5;     /* --color-bg-brand     : top bar, pill aktif, tombol utama (biru langit cerah) */
+  --color-surface: #e4f2fe;   /* --color-bg-surface   : kartu pengumuman, avatar, lencana logo (biru es muda) */
+  --color-neutral: #cde5fa;   /* --color-bg-neutral   : filter chip & tombol sekunder (biru es) */
+  --color-ink: #091e47;       /* --color-text-primary / --color-border-default / --color-bg-inverse (navy pekat) */
+  --color-muted: #415e8c;     /* --color-text-muted   : keterangan, tab nonaktif (biru sabak) */
+  --color-subtle: #b8d7f4;    /* --color-border-subtle: garis batas halus & teks sekunder di latar gelap */
   --color-danger: #eb5757;    /* --color-status-danger : badge merah = butuh tindakan */
-  --color-success: #3dbe7a;   /* --color-status-success: badge hijau = selesai/aktif */
+  --color-success: #2ebc7b;   /* --color-status-success: badge hijau = selesai/aktif */
   --color-warning: #f2c94c;   /* --color-status-warning: badge kuning = Arsip */
 
   /* Huruf: satu keluarga (IM Fell French Canon), dipasang di layout.tsx */
@@ -59,7 +59,9 @@
 }
 
 body {
-  background: var(--color-page);
+  background-color: var(--color-page);
+  background-image: linear-gradient(135deg, #0b2868 0%, #123e91 55%, #1b56b5 100%);
+  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
