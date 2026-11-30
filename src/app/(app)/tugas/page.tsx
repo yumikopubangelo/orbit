@@ -68,7 +68,7 @@ export default async function HalamanTugas({ searchParams }: PageProps<"/tugas">
       />
 
       <div className="flex items-center justify-between md:hidden">
-        <h1 className="text-title text-white">Tugas</h1>
+        <h1 className="text-title text-ink">Tugas</h1>
         <TambahTugas label="Tambah" {...propsTambah} />
       </div>
 
@@ -100,9 +100,9 @@ export default async function HalamanTugas({ searchParams }: PageProps<"/tugas">
         </div>
       </div>
 
-      <p className="text-caption text-subtle md:text-body md:text-white" aria-live="polite">
+      <p className="text-caption font-semibold text-ink md:text-body" aria-live="polite">
         {totalTampil} tugas · {tugasSayaAktif} tugas saya belum selesai
-        {adaFilter && <> · <Link href="/tugas" className="underline">hapus filter</Link></>}
+        {adaFilter && <> · <Link href="/tugas" className="font-normal text-brand underline dark:text-[#60a5fa]">hapus filter</Link></>}
       </p>
 
       {/* Ponsel (M09): 3 tab untuk memilih kolom status yang ditampilkan */}
@@ -115,7 +115,7 @@ export default async function HalamanTugas({ searchParams }: PageProps<"/tugas">
               href={buatHref({ tab: s.nilai })}
               role="tab"
               aria-selected={on}
-              className={`flex items-center justify-center gap-1.5 rounded-kartu px-3 py-2 text-center text-caption whitespace-nowrap text-ink ${on ? "bg-brand" : "bg-neutral"}`}>
+              className={`flex items-center justify-center gap-1.5 rounded-kartu px-3 py-2 text-center text-caption font-semibold whitespace-nowrap ${on ? "bg-brand text-white shadow-xs" : "border border-subtle bg-card text-ink"}`}>
               <span>{s.singkat}</span>
               <span>({perStatus[s.nilai].length})</span>
             </Link>
@@ -143,7 +143,7 @@ export default async function HalamanTugas({ searchParams }: PageProps<"/tugas">
               </div>
 
               {daftar.length === 0 ? (
-                <p className="rounded-kartu bg-white/70 p-4 text-caption text-muted">
+                <p className="rounded-kartu bg-card/70 p-4 text-caption text-muted">
                   Tidak ada tugas pada kolom {s.label.toLowerCase()}.
                 </p>
               ) : (

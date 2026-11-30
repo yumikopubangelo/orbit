@@ -54,7 +54,7 @@ export function FormPengumuman({
 
   return (
     <form onSubmit={kirim} className="flex flex-col gap-4 md:gap-6 xl:flex-row xl:items-start xl:gap-12">
-      <section aria-labelledby="bagian-isi" className="flex flex-1 flex-col gap-4 rounded-kartu bg-white p-4 md:p-6">
+      <section aria-labelledby="bagian-isi" className="flex flex-1 flex-col gap-4 rounded-kartu border border-subtle bg-card p-4 md:p-6">
         <h2 id="bagian-isi" className="text-title text-ink">Isi pengumuman</h2>
         <label className="flex flex-col gap-2">
           <span className="text-body text-ink">Judul pengumuman *</span>
@@ -76,7 +76,7 @@ export function FormPengumuman({
             rows={6}
             maxLength={2000}
             placeholder="Tulis isi pengumuman untuk anggota..."
-            className="w-full rounded-kartu border border-ink bg-white p-4 text-body text-ink outline-none placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/40"
+            className="w-full rounded-kartu border border-subtle bg-card p-4 text-body text-ink outline-none placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/25"
           />
         </label>
         <label className="flex flex-col gap-2">
@@ -93,7 +93,7 @@ export function FormPengumuman({
         </label>
       </section>
 
-      <section aria-labelledby="bagian-pengaturan" className="flex w-full flex-col gap-4 rounded-kartu bg-white p-4 md:p-6 xl:w-[420px] xl:shrink-0">
+      <section aria-labelledby="bagian-pengaturan" className="flex w-full flex-col gap-4 rounded-kartu border border-subtle bg-card p-4 md:p-6 xl:w-[420px] xl:shrink-0">
         <h2 id="bagian-pengaturan" className="text-title text-ink">Sasaran & konfirmasi</h2>
 
         <fieldset className="flex flex-col gap-2">
@@ -109,7 +109,7 @@ export function FormPengumuman({
                   onChange={() => setPenerima(p.nilai)}
                   className="peer sr-only"
                 />
-                <span className="inline-flex rounded-kartu bg-neutral px-6 py-2 text-body text-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
+                <span className="inline-flex rounded-kartu bg-neutral px-6 py-2 text-body text-ink peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
                   {p.label}
                 </span>
               </label>
@@ -141,7 +141,7 @@ export function FormPengumuman({
                   onChange={() => setTingkat(t.nilai)}
                   className="peer sr-only"
                 />
-                <span className="inline-flex rounded-kartu bg-neutral px-6 py-2 text-body text-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
+                <span className="inline-flex rounded-kartu bg-neutral px-6 py-2 text-body text-ink peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
                   {t.label}
                 </span>
               </label>
@@ -154,7 +154,7 @@ export function FormPengumuman({
             type="checkbox"
             checked={perluKonfirmasi}
             onChange={(e) => setPerluKonfirmasi(e.target.checked)}
-            className="mt-1.5 size-5 shrink-0 accent-ink"
+            className="mt-1.5 size-5 shrink-0 accent-brand"
           />
           <span className="flex flex-col gap-0.5">
             <span className="text-body text-ink">Perlu konfirmasi baca</span>
@@ -164,13 +164,13 @@ export function FormPengumuman({
           </span>
         </label>
 
-        {galat && <p role="alert" className="rounded-kartu bg-danger px-4 py-2 text-caption text-ink">{galat}</p>}
+        {galat && <p role="alert" className="rounded-kartu bg-danger px-4 py-2 text-caption text-white">{galat}</p>}
         {kurang.length > 0 && (
           <p className="text-caption text-muted">Tombol Kirim aktif setelah kamu {kurang.join(", ")}.</p>
         )}
 
         <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end md:gap-4">
-          <Link href="/pengumuman" className="tombol border border-ink bg-white">Batal</Link>
+          <Link href="/pengumuman" className="tombol border border-subtle bg-card hover:bg-surface">Batal</Link>
           <button type="submit" disabled={kurang.length > 0 || sibuk} className="tombol bg-brand">
             {sibuk ? "Mengirim…" : "Kirim Pengumuman"}
           </button>

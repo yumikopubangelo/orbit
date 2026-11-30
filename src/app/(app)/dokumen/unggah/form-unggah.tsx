@@ -68,7 +68,7 @@ export function FormUnggah({ kegiatan, kegiatanAwal }: { kegiatan: { id: number;
         onDragOver={(e) => { e.preventDefault(); setSeret(true); }}
         onDragLeave={() => setSeret(false)}
         onDrop={(e) => { e.preventDefault(); setSeret(false); pilih(e.dataTransfer.files?.[0]); }}
-        className={`flex flex-col items-center justify-center gap-4 rounded-kartu border bg-white p-6 text-center md:min-h-[220px] xl:h-[560px] xl:flex-1 ${seret ? "border-brand ring-4 ring-brand/40" : "border-subtle"}`}>
+        className={`flex flex-col items-center justify-center gap-4 rounded-kartu border bg-card p-6 text-center md:min-h-[220px] xl:h-[560px] xl:flex-1 ${seret ? "border-brand ring-4 ring-brand/40" : "border-subtle"}`}>
         <h2 id="langkah-1" className="text-title text-muted">
           Langkah 1 · {berkas ? "Berkas dipilih" : "Pilih berkas"}
         </h2>
@@ -80,7 +80,7 @@ export function FormUnggah({ kegiatan, kegiatanAwal }: { kegiatan: { id: number;
               {ukuranBerkas(berkas.size)} · {BERKAS_DIIZINKAN[tipeBerkas(berkas.name, berkas.type)]}
               {namaKegiatan && jenis ? ` · akan disimpan di ${folderUntuk(namaKegiatan, jenis)}` : ""}
             </p>
-            <button type="button" onClick={() => input.current?.click()} className="tombol border border-ink bg-white">
+            <button type="button" onClick={() => input.current?.click()} className="tombol border border-subtle bg-card hover:bg-surface">
               Pilih Berkas Lain
             </button>
           </>
@@ -89,11 +89,11 @@ export function FormUnggah({ kegiatan, kegiatanAwal }: { kegiatan: { id: number;
             <p className="text-body text-ink md:text-title">Seret berkas ke sini atau pilih dari perangkat</p>
             <p className="text-caption text-muted">Format PDF, DOCX, atau XLSX · maks. 10 MB</p>
             <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:gap-3">
-              <button type="button" onClick={() => input.current?.click()} className="tombol border border-ink bg-white">
+              <button type="button" onClick={() => input.current?.click()} className="tombol border border-subtle bg-card hover:bg-surface">
                 Pilih Berkas
               </button>
               <button type="button" disabled title="Google Drive disimulasikan di prototipe ini"
-                className="tombol border border-ink bg-white">
+                className="tombol border border-subtle bg-card hover:bg-surface">
                 Pilih dari Google Drive
               </button>
             </div>
@@ -104,7 +104,7 @@ export function FormUnggah({ kegiatan, kegiatanAwal }: { kegiatan: { id: number;
       </section>
 
       {/* Langkah 2 */}
-      <section aria-labelledby="langkah-2" className="flex w-full flex-col gap-4 rounded-kartu bg-white p-4 md:p-6 xl:w-[478px] xl:shrink-0">
+      <section aria-labelledby="langkah-2" className="flex w-full flex-col gap-4 rounded-kartu border border-subtle bg-card p-4 md:p-6 xl:w-[478px] xl:shrink-0">
         <h2 id="langkah-2" className="text-title text-ink">Langkah 2 · Lengkapi detail</h2>
         <label className="flex flex-col gap-2">
           <span className="text-body text-ink">Nama dokumen *</span>
@@ -126,7 +126,7 @@ export function FormUnggah({ kegiatan, kegiatanAwal }: { kegiatan: { id: number;
               <label key={j.nilai} className="cursor-pointer">
                 <input type="radio" name="jenis" value={j.nilai} checked={jenis === j.nilai}
                   onChange={() => setJenis(j.nilai)} className="peer sr-only" />
-                <span className="inline-flex rounded-kartu bg-neutral px-6 py-2 text-body text-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
+                <span className="inline-flex rounded-kartu bg-neutral px-6 py-2 text-body text-ink peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
                   {j.label}
                 </span>
               </label>
@@ -139,15 +139,15 @@ export function FormUnggah({ kegiatan, kegiatanAwal }: { kegiatan: { id: number;
             placeholder="Contoh: versi final setelah rapat evaluasi" className="masukan" />
         </label>
 
-        {galat && <p role="alert" className="rounded-kartu bg-danger px-4 py-2 text-caption text-ink">{galat}</p>}
+        {galat && <p role="alert" className="rounded-kartu bg-danger px-4 py-2 text-caption text-white">{galat}</p>}
         {kurang.length > 0 && (
           <p className="text-caption text-muted">Tombol Unggah aktif setelah kamu {kurang.join(", ")}.</p>
         )}
 
         <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end md:gap-4">
-          <Link href="/dokumen" className="tombol border border-ink bg-white">Batal</Link>
-          <button type="submit" disabled={kurang.length > 0 || sibuk} className="tombol bg-brand">
-            <Image src="/ikon/unggah.svg" alt="" width={20} height={20} />
+          <Link href="/dokumen" className="tombol border border-subtle bg-card hover:bg-surface">Batal</Link>
+          <button type="submit" disabled={kurang.length > 0 || sibuk} className="tombol bg-brand text-white">
+            <Image src="/ikon/unggah-putih.svg" alt="" width={20} height={20} />
             {sibuk ? "Mengunggah…" : "Unggah Berkas"}
           </button>
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { TombolTema } from "@/components/tombol-tema";
 import { FormKampus } from "./form-kampus";
 
 export const metadata: Metadata = { title: "Masuk" };
@@ -20,25 +21,29 @@ export default async function HalamanLogin({ searchParams }: PageProps<"/login">
   const qsNext = tujuan !== "/" ? `&next=${encodeURIComponent(tujuan)}` : "";
 
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 py-4 md:gap-7 md:px-8 md:py-6">
-      <div className="flex w-full flex-col items-center gap-3 md:hidden">
-        <Image src="/logo-simbol.png" alt="Logo ORBIT" width={96} height={96} priority />
-        <p className="text-center text-display text-white">ORBIT</p>
-        <p className="text-center text-body text-subtle">
+    <main className="relative flex min-h-dvh flex-col items-center justify-center gap-4 px-6 py-4 md:gap-7 md:px-8 md:py-6">
+      <div className="fixed right-4 top-4 z-20 md:right-6 md:top-6">
+        <TombolTema varian="halaman" />
+      </div>
+
+      <div className="flex w-full flex-col items-center gap-2.5 md:hidden">
+        <Image src="/logo-simbol.png" alt="Logo ORBIT" width={88} height={88} priority />
+        <p className="text-center text-display text-brand dark:text-white">ORBIT</p>
+        <p className="text-center text-body text-muted">
           Satu tempat untuk dokumen dan pengumuman organisasi mahasiswa
         </p>
       </div>
 
       <section aria-labelledby="judul-masuk"
-        className="flex w-full flex-col items-stretch gap-3 rounded-kartu bg-white p-6 md:w-[560px] md:items-center md:gap-4 md:bg-brand md:p-12">
-        <span className="hidden items-center justify-center rounded-full bg-surface p-2.5 md:flex">
-          <Image src="/logo-simbol.png" alt="Logo ORBIT" width={68} height={68} priority />
+        className="flex w-full flex-col items-stretch gap-3 rounded-kartu border border-subtle bg-card p-6 shadow-sm md:w-[520px] md:items-center md:gap-4 md:p-10">
+        <span className="hidden items-center justify-center rounded-full bg-surface p-3 md:flex">
+          <Image src="/logo-simbol.png" alt="Logo ORBIT" width={64} height={64} priority />
         </span>
         <h1 id="judul-masuk" className="text-title text-ink md:text-h1">
           <span className="md:hidden">Masuk ke ORBIT</span>
           <span className="hidden md:inline">Masuk ORBIT</span>
         </h1>
-        <p className="text-caption text-muted md:text-center md:text-body md:text-ink">
+        <p className="text-caption text-muted md:text-center md:text-body">
           {kampus ? "Masukkan email dan kata sandi akun kampus" : "Gunakan akun Google atau akun kampus"}
         </p>
 
@@ -47,21 +52,21 @@ export default async function HalamanLogin({ searchParams }: PageProps<"/login">
         ) : (
           <>
             <button type="button" disabled aria-describedby="catatan-google"
-              className="tombol w-full bg-brand md:bg-neutral">
+              className="tombol w-full bg-neutral text-muted">
               Masuk dengan akun Google
             </button>
             <Link href={`/login?cara=kampus${qsNext}`}
-              className="tombol w-full border border-ink bg-white md:border-0 md:bg-neutral">
+              className="tombol w-full bg-brand text-white shadow-xs">
               Masuk dengan akun kampus
             </Link>
-            <p id="catatan-google" className="text-caption text-muted md:text-center md:text-ink">
+            <p id="catatan-google" className="text-caption text-muted md:text-center">
               Masuk dengan Google belum diaktifkan di prototipe ini.
             </p>
           </>
         )}
       </section>
 
-      <p className="hidden w-[640px] max-w-full text-center text-body text-subtle md:block">
+      <p className="hidden w-[640px] max-w-full text-center text-body text-muted md:block">
         ORBIT memakai Google Drive yang sudah kalian pakai, lalu menambahkan yang belum ada: dokumen per
         kegiatan, status berlaku, riwayat versi, konfirmasi baca, dan papan tugas.
       </p>

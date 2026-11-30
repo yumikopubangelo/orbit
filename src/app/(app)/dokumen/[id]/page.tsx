@@ -33,7 +33,7 @@ export default async function DetailDokumenPage({ params, searchParams }: PagePr
         { label: d.kegiatan.nama, href: `/dokumen?kegiatan=${d.kegiatan.slug}` },
         { label: d.nama },
       ]} />
-      <h1 className="text-title text-white md:text-h1">{d.nama}</h1>
+      <h1 className="text-title text-ink md:text-h1">{d.nama}</h1>
       {ok === "baru" && (
         <p role="status" className="rounded-kartu bg-success px-4 py-3 text-body text-ink">
           Dokumen tersimpan sebagai versi 1. Anggota lain bisa melihatnya di menu Dokumen.
@@ -43,7 +43,7 @@ export default async function DetailDokumenPage({ params, searchParams }: PagePr
       <div className="flex flex-col gap-4 md:gap-6 xl:flex-row xl:items-start xl:gap-12">
         <Pratinjau versi={terbaru} nama={d.nama} />
 
-        <aside className="flex w-full flex-col gap-4 rounded-kartu bg-white p-4 md:p-6 xl:w-[478px] xl:shrink-0">
+        <aside className="flex w-full flex-col gap-4 rounded-kartu border border-subtle bg-card p-4 md:p-6 xl:w-[478px] xl:shrink-0">
           <dl className="flex flex-col gap-4">
             <InfoBaris label="Status"><BadgeStatus status={d.status} /></InfoBaris>
             <InfoBaris label="Author">{namaDepan(d.anggota.nama)}</InfoBaris>
@@ -60,7 +60,7 @@ export default async function DetailDokumenPage({ params, searchParams }: PagePr
                 Buka Berkas
               </a>
             )}
-            <Link href={`/dokumen?kegiatan=${d.kegiatan.slug}`} className="tombol w-full border border-ink bg-white">
+            <Link href={`/dokumen?kegiatan=${d.kegiatan.slug}`} className="tombol w-full border border-subtle bg-card hover:bg-surface">
               Kembali ke Hasil
             </Link>
           </div>

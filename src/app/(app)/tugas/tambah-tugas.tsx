@@ -80,7 +80,7 @@ export function TambahTugas({
         ref={dialog}
         aria-labelledby="judul-tambah-tugas"
         onClose={reset}
-        className="m-auto w-[min(560px,calc(100%-2rem))] rounded-kartu bg-white p-0 backdrop:bg-ink/70">
+        className="m-auto w-[min(560px,calc(100%-2rem))] rounded-kartu border border-subtle bg-card p-0 backdrop:bg-black/65">
         <form onSubmit={simpan} className="flex flex-col gap-4 p-6">
           <h2 id="judul-tambah-tugas" className="text-title text-ink">Tambah Tugas</h2>
 
@@ -160,7 +160,7 @@ export function TambahTugas({
                     onChange={() => setStatus(s.nilai)}
                     className="peer sr-only"
                   />
-                  <span className="inline-flex rounded-kartu bg-neutral px-4 py-1.5 text-caption text-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
+                  <span className="inline-flex rounded-kartu bg-neutral px-4 py-1.5 text-caption text-ink peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
                     {s.label}
                   </span>
                 </label>
@@ -173,18 +173,18 @@ export function TambahTugas({
               type="checkbox"
               checked={penting}
               onChange={(e) => setPenting(e.target.checked)}
-              className="size-5 shrink-0 accent-ink"
+              className="size-5 shrink-0 accent-brand"
             />
             <span className="text-body text-ink">Tandai sebagai tugas penting</span>
           </label>
 
-          {galat && <p role="alert" className="rounded-kartu bg-danger px-4 py-2 text-caption text-ink">{galat}</p>}
+          {galat && <p role="alert" className="rounded-kartu bg-danger px-4 py-2 text-caption text-white">{galat}</p>}
           {!judul.trim() && !galat && (
             <p className="text-caption text-muted">Tombol Simpan aktif setelah kamu isi judul tugas.</p>
           )}
 
           <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end md:gap-4">
-            <button type="button" onClick={tutup} className="tombol border border-ink bg-white">
+            <button type="button" onClick={tutup} className="tombol border border-subtle bg-card hover:bg-surface">
               Batal
             </button>
             <button type="submit" disabled={!judul.trim() || sibuk} className="tombol bg-brand">

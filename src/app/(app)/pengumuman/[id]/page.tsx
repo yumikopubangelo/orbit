@@ -34,15 +34,15 @@ export default async function DetailPengumumanPage({ params, searchParams }: Pag
         { label: "Pengumuman", href: "/pengumuman" },
         { label: p.judul },
       ]} />
-      <h1 className="text-title text-white md:text-h1">{p.judul}</h1>
+      <h1 className="text-title text-ink md:text-h1">{p.judul}</h1>
       {ok === "baru" && (
-        <p role="status" className="rounded-kartu bg-success px-4 py-3 text-body text-ink">
+        <p role="status" className="rounded-kartu bg-success px-4 py-3 text-body font-medium text-[#06281e]">
           Pengumuman berhasil dikirim. Notifikasi sudah dikirim ke penerima.
         </p>
       )}
 
       <div className="flex flex-col gap-4 md:gap-6 xl:flex-row xl:items-start xl:gap-12">
-        <article className="flex flex-1 flex-col gap-6 rounded-kartu bg-white p-4 md:p-6">
+        <article className="flex flex-1 flex-col gap-6 rounded-kartu border border-subtle bg-card p-4 md:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-subtle pb-4">
             <span className="text-caption text-muted">
               {tanggalPanjang(p.created_at)} · {labelPengirim(p.anggota)} ({p.anggota.nama})
@@ -70,7 +70,7 @@ export default async function DetailPengumumanPage({ params, searchParams }: Pag
                   </span>
                 </div>
               </div>
-              <Link href={`/dokumen/${p.dokumen.id}`} className="tombol border border-ink bg-white">
+              <Link href={`/dokumen/${p.dokumen.id}`} className="tombol border border-subtle bg-card hover:bg-surface">
                 Lihat Dokumen
               </Link>
             </div>
@@ -89,7 +89,7 @@ export default async function DetailPengumumanPage({ params, searchParams }: Pag
           )}
         </article>
 
-        <aside className="flex w-full flex-col gap-4 rounded-kartu bg-white p-4 md:p-6 xl:w-[420px] xl:shrink-0">
+        <aside className="flex w-full flex-col gap-4 rounded-kartu border border-subtle bg-card p-4 md:p-6 xl:w-[420px] xl:shrink-0">
           <dl className="flex flex-col gap-4">
             <InfoBaris label="Status">
               {p.sudah_dibaca ? (
@@ -111,7 +111,7 @@ export default async function DetailPengumumanPage({ params, searchParams }: Pag
             </InfoBaris>
           </dl>
 
-          <Link href="/pengumuman" className="tombol w-full border border-ink bg-white">
+          <Link href="/pengumuman" className="tombol w-full border border-subtle bg-card hover:bg-surface">
             Kembali ke Pengumuman
           </Link>
 

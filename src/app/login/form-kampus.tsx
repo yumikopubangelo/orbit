@@ -23,13 +23,13 @@ export function FormKampus({ next }: { next: string }) {
         <input name="password" type="password" required autoComplete="current-password" className="masukan" />
       </label>
       {status.pesan && (
-        <p role="alert" className="rounded-kartu bg-danger px-4 py-2 text-caption text-ink">{status.pesan}</p>
+        <p role="alert" className="rounded-kartu bg-danger px-4 py-2 text-caption text-white">{status.pesan}</p>
       )}
       <TombolMasuk />
-      <Link href="/login" className="tombol w-full border border-ink bg-white md:border-0 md:bg-neutral">
+      <Link href="/login" className="tombol w-full border border-subtle bg-card text-ink hover:bg-surface">
         Kembali
       </Link>
-      <p className="text-caption text-muted md:text-center md:text-ink">
+      <p className="text-caption text-muted md:text-center">
         Akun demo untuk penguji: salsa@orbit.demo · kata sandi orbit-demo-2026
       </p>
     </form>
@@ -39,7 +39,7 @@ export function FormKampus({ next }: { next: string }) {
 function TombolMasuk() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="tombol w-full bg-brand md:bg-ink md:text-white">
+    <button type="submit" disabled={pending} className="tombol w-full bg-brand text-white shadow-xs">
       {pending ? "Memproses…" : "Masuk"}
     </button>
   );

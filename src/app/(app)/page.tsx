@@ -43,7 +43,7 @@ export default async function Beranda() {
             <JudulBagian>
               <span id="judul-pengumuman">Pengumuman terbaru</span>
             </JudulBagian>
-            <Link href="/pengumuman" className="text-caption text-subtle hover:underline md:text-body">
+            <Link href="/pengumuman" className="text-caption font-semibold text-brand hover:underline dark:text-[#60a5fa] md:text-body">
               Lihat semua
             </Link>
           </div>
@@ -88,13 +88,13 @@ export default async function Beranda() {
             <JudulBagian>
               <span id="judul-tugas-saya">Tugas saya</span>
             </JudulBagian>
-            <Link href="/tugas?filter=saya" className="text-caption text-subtle hover:underline md:text-body">
+            <Link href="/tugas?filter=saya" className="text-caption font-semibold text-brand hover:underline dark:text-[#60a5fa] md:text-body">
               Lihat papan
             </Link>
           </div>
 
           {tugasSaya.length === 0 ? (
-            <div className="rounded-kartu bg-white p-4 text-body text-muted">
+            <div className="rounded-kartu border border-subtle bg-card p-4 text-body text-muted">
               Tidak ada tugas aktif yang ditugaskan kepadamu saat ini.
             </div>
           ) : (

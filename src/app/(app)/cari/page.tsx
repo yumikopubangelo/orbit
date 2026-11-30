@@ -22,16 +22,16 @@ export default async function HalamanCari({ searchParams }: PageProps<"/cari">) 
     return (
       <div className="flex flex-col gap-3 md:gap-6">
         <Breadcrumb bagian={[{ label: "Beranda", href: "/" }, { label: "Pencarian" }]} />
-        <h1 className="text-title text-white md:text-h1">Pencarian</h1>
+        <h1 className="text-title text-ink md:text-h1">Pencarian</h1>
         <KolomCari action="/cari" placeholder="Cari dokumen, pengumuman, tugas, atau kegiatan..." />
-        <div className="flex flex-col items-start gap-4 rounded-kartu bg-white p-6">
+        <div className="flex flex-col items-start gap-4 rounded-kartu border border-subtle bg-card p-6">
           <p className="text-body text-ink">
             Ketik kata kunci di atas untuk mencari dokumen, pengumuman, tugas, atau kegiatan organisasi.
           </p>
           <div className="flex flex-wrap gap-2">
-            <Link href="/dokumen" className="tombol border border-ink bg-white">Lihat Dokumen</Link>
-            <Link href="/pengumuman" className="tombol border border-ink bg-white">Lihat Pengumuman</Link>
-            <Link href="/tugas" className="tombol border border-ink bg-white">Lihat Tugas</Link>
+            <Link href="/dokumen" className="tombol border border-subtle bg-card hover:bg-surface">Lihat Dokumen</Link>
+            <Link href="/pengumuman" className="tombol border border-subtle bg-card hover:bg-surface">Lihat Pengumuman</Link>
+            <Link href="/tugas" className="tombol border border-subtle bg-card hover:bg-surface">Lihat Tugas</Link>
           </div>
         </div>
       </div>
@@ -55,21 +55,21 @@ export default async function HalamanCari({ searchParams }: PageProps<"/cari">) 
   return (
     <div className="flex flex-col gap-3 md:gap-6">
       <Breadcrumb bagian={[{ label: "Beranda", href: "/" }, { label: "Pencarian" }]} />
-      <h1 className="text-title text-white md:text-h1">Hasil pencarian &ldquo;{q}&rdquo;</h1>
+      <h1 className="text-title text-ink md:text-h1">Hasil pencarian &ldquo;{q}&rdquo;</h1>
       <KolomCari action="/cari" nilai={q} placeholder="Cari dokumen, pengumuman, tugas, atau kegiatan..." />
 
-      <p className="text-caption text-subtle md:text-body md:text-white" aria-live="polite">
+      <p className="text-caption font-semibold text-ink md:text-body" aria-live="polite">
         {totalHasil} hasil ditemukan ({dokumen.length} dokumen · {pengumuman.length} pengumuman · {tugas.length} tugas · {kegiatan.length} kegiatan)
         {" · "}
-        <Link href="/" className="underline">kembali ke Beranda</Link>
+        <Link href="/" className="font-normal text-brand underline dark:text-[#60a5fa]">kembali ke Beranda</Link>
       </p>
 
       {totalHasil === 0 ? (
-        <div className="flex flex-col items-start gap-3 rounded-kartu bg-white p-6">
+        <div className="flex flex-col items-start gap-3 rounded-kartu border border-subtle bg-card p-6">
           <p className="text-body text-ink">
             Tidak ada dokumen, pengumuman, tugas, atau kegiatan yang cocok dengan &ldquo;{q}&rdquo;.
           </p>
-          <Link href="/" className="tombol border border-ink bg-white">Kembali ke Beranda</Link>
+          <Link href="/" className="tombol border border-subtle bg-card hover:bg-surface">Kembali ke Beranda</Link>
         </div>
       ) : (
         <div className="flex flex-col gap-6">
@@ -96,7 +96,7 @@ export default async function HalamanCari({ searchParams }: PageProps<"/cari">) 
                   <li key={d.id}>
                     <Link
                       href={`/dokumen/${d.id}`}
-                      className="flex h-full flex-col items-start gap-1.5 rounded-kartu bg-white p-4">
+                      className="flex h-full flex-col items-start gap-1.5 rounded-kartu border border-subtle bg-card p-4">
                       <span className="flex w-full items-center gap-2.5">
                         <Image src="/ikon/berkas.svg" alt="" width={24} height={24} />
                         <span className="min-w-0 flex-1 text-body text-ink">{d.nama}</span>

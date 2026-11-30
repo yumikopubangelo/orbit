@@ -34,7 +34,7 @@ export default async function Dokumen({ searchParams }: PageProps<"/dokumen">) {
         tersembunyi={{ kegiatan: f.kegiatan, jenis: f.jenis, tahun: f.tahun }} />
 
       <div className="flex items-center justify-between md:hidden">
-        <h1 className="text-title text-white">Dokumen</h1>
+        <h1 className="text-title text-ink">Dokumen</h1>
         <TombolUnggah label="Upload" />
       </div>
 
@@ -50,25 +50,25 @@ export default async function Dokumen({ searchParams }: PageProps<"/dokumen">) {
         <div className="hidden md:block"><TombolUnggah label="Upload Berkas" /></div>
       </div>
 
-      <p className="text-caption text-subtle md:text-body md:text-white" aria-live="polite">
+      <p className="text-caption font-semibold text-ink md:text-body" aria-live="polite">
         {dokumen.length} dokumen
-        {adaFilter && <> · <Link href="/dokumen" className="underline">hapus filter</Link></>}
+        {adaFilter && <> · <Link href="/dokumen" className="font-normal text-brand underline dark:text-[#60a5fa]">hapus filter</Link></>}
       </p>
-      <Keterangan gelap>
+      <Keterangan>
         Berlaku = {STATUS_DOKUMEN.berlaku.arti} · Arsip = {STATUS_DOKUMEN.arsip.arti}
       </Keterangan>
 
       {dokumen.length === 0 ? (
-        <div className="flex flex-col items-start gap-3 rounded-kartu bg-white p-6">
+        <div className="flex flex-col items-start gap-3 rounded-kartu border border-subtle bg-card p-6 shadow-xs">
           <p className="text-body text-ink">Tidak ada dokumen yang cocok dengan pencarian atau filter ini.</p>
-          <Link href="/dokumen" className="tombol border border-ink bg-white">Tampilkan semua dokumen</Link>
+          <Link href="/dokumen" className="tombol border border-subtle bg-card hover:bg-surface">Tampilkan semua dokumen</Link>
         </div>
       ) : (
         <>
           <ul className="grid gap-3 md:grid-cols-2 md:gap-4 xl:hidden">
             {dokumen.map((d) => <li key={d.id}><KartuDokumen d={d} /></li>)}
           </ul>
-          <div className="hidden overflow-x-auto rounded-kartu bg-white p-4 xl:block">
+          <div className="hidden overflow-x-auto rounded-kartu border border-subtle bg-card p-4 shadow-xs xl:block">
             <TabelDokumen dokumen={dokumen} />
           </div>
         </>
@@ -79,8 +79,8 @@ export default async function Dokumen({ searchParams }: PageProps<"/dokumen">) {
 
 function TombolUnggah({ label }: { label: string }) {
   return (
-    <Link href="/dokumen/unggah" className="tombol bg-brand">
-      <Image src="/ikon/unggah.svg" alt="" width={20} height={20} />
+    <Link href="/dokumen/unggah" className="tombol bg-brand text-white shadow-xs">
+      <Image src="/ikon/unggah-putih.svg" alt="" width={20} height={20} />
       {label}
     </Link>
   );
@@ -89,10 +89,10 @@ function TombolUnggah({ label }: { label: string }) {
 /** "Mobile/Doc Card" (172:146): ikon + nama, keterangan, badge status. */
 function KartuDokumen({ d }: { d: BarisDokumen }) {
   return (
-    <Link href={`/dokumen/${d.id}`} className="flex h-full flex-col items-start gap-1.5 rounded-kartu bg-white p-4">
+    <Link href={`/dokumen/${d.id}`} className="flex h-full flex-col items-start gap-1.5 rounded-kartu border border-subtle/80 bg-card p-4 shadow-2xs transition-colors hover:border-brand/40">
       <span className="flex w-full items-center gap-2.5">
         <Image src="/ikon/berkas.svg" alt="" width={24} height={24} />
-        <span className="min-w-0 flex-1 text-body text-ink">{d.nama}</span>
+        <span className="min-w-0 flex-1 text-body font-semibold text-ink">{d.nama}</span>
       </span>
       <span className="text-caption text-muted">
         {d.kegiatan.nama} · {tanggalPendek(d.updated_at)} · {namaDepan(d.anggota.nama)}
@@ -102,9 +102,9 @@ function KartuDokumen({ d }: { d: BarisDokumen }) {
   );
 }
 
-/** "Document Table" (80:79): kepala tabel gelap, baris 64 px dengan garis bawah. */
+/** "Document Table" (80:79): kepala tabel biru tua, baris 64 px dengan garis bawah. */
 function TabelDokumen({ dokumen }: { dokumen: BarisDokumen[] }) {
-  const th = "bg-ink px-4 py-3 text-left text-caption font-normal text-white";
+  const th = "bg-[#07265e] px-4 py-3 text-left text-caption font-semibold text-white dark:bg-[#19315e]";
   return (
     <table className="w-full border-separate border-spacing-y-1">
       <thead>

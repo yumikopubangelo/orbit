@@ -61,10 +61,10 @@ export function UnggahVersiBaru({ dokumenId, sekarang }: {
         <Image src="/ikon/unggah.svg" alt="" width={20} height={20} />
         Unggah Versi Baru
       </button>
-      {berhasil && <p role="status" className="rounded-kartu bg-success px-4 py-2 text-caption text-ink">{berhasil}</p>}
+      {berhasil && <p role="status" className="rounded-kartu bg-success px-4 py-2 text-caption font-medium text-[#06281e]">{berhasil}</p>}
 
       <dialog ref={dialog} aria-labelledby="judul-versi" onClose={() => { setBerkas(null); setGalat(""); }}
-        className="m-auto w-[min(560px,calc(100%-2rem))] rounded-kartu bg-white p-0 backdrop:bg-ink/70">
+        className="m-auto w-[min(560px,calc(100%-2rem))] rounded-kartu border border-subtle bg-card p-0 backdrop:bg-black/65">
         <div className="flex flex-col gap-4 p-6">
           <h2 id="judul-versi" className="text-title text-ink">Unggah Versi Baru</h2>
           <p className="text-body text-muted">
@@ -84,7 +84,7 @@ export function UnggahVersiBaru({ dokumenId, sekarang }: {
             <span className="text-caption text-muted">
               {berkas ? `${ukuranBerkas(berkas.size)} · akan menjadi versi ${sekarang.nomor + 1}` : "PDF, DOCX, atau XLSX · maks. 10 MB"}
             </span>
-            <span className="tombol border border-ink bg-white">{berkas ? "Pilih Berkas Lain" : "Pilih Berkas"}</span>
+            <span className="tombol border border-subtle bg-card hover:bg-surface">{berkas ? "Pilih Berkas Lain" : "Pilih Berkas"}</span>
             <input type="file" className="sr-only" accept=".pdf,.docx,.xlsx"
               onChange={(e) => pilih(e.target.files?.[0])} />
           </label>
@@ -95,13 +95,13 @@ export function UnggahVersiBaru({ dokumenId, sekarang }: {
               placeholder="Contoh: revisi anggaran konsumsi" className="masukan" />
           </label>
 
-          {galat && <p role="alert" className="rounded-kartu bg-danger px-4 py-2 text-caption text-ink">{galat}</p>}
+          {galat && <p role="alert" className="rounded-kartu bg-danger px-4 py-2 text-caption text-white">{galat}</p>}
           {!berkas && !galat && <p className="text-caption text-muted">Pilih berkas dulu untuk mengaktifkan tombol Unggah.</p>}
 
           <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end md:gap-4">
-            <button type="button" onClick={tutup} className="tombol border border-ink bg-white">Batal</button>
-            <button type="button" onClick={unggah} disabled={!berkas || sibuk} className="tombol bg-brand">
-              <Image src="/ikon/unggah.svg" alt="" width={20} height={20} />
+            <button type="button" onClick={tutup} className="tombol border border-subtle bg-card hover:bg-surface">Batal</button>
+            <button type="button" onClick={unggah} disabled={!berkas || sibuk} className="tombol bg-brand text-white">
+              <Image src="/ikon/unggah-putih.svg" alt="" width={20} height={20} />
               {sibuk ? "Mengunggah…" : "Unggah Versi Baru"}
             </button>
           </div>

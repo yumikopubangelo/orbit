@@ -49,7 +49,7 @@ Yang dikodekan adalah **v2**. Agen tanpa akses Figma: pakai token di `src/app/gl
 |---|---|
 | Framework | Next.js 16 (App Router) + TypeScript + React 19 |
 | Styling | Tailwind CSS v4, token di `src/app/globals.css` (`@theme`) dipetakan dari variabel Figma |
-| Huruf | IM Fell French Canon (`next/font/google`, satu-satunya huruf di desain) |
+| Huruf | Plus Jakarta Sans (`next/font/google`, *variable weight* `200..800`) |
 | Database, Auth, berkas | Supabase (Postgres + Auth + Storage), klien `@supabase/ssr` |
 | Hosting | Vercel |
 

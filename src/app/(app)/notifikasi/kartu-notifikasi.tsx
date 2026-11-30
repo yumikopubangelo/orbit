@@ -64,16 +64,16 @@ export function KartuNotifikasi({ n }: { n: BarisNotifikasi }) {
 
   return (
     <article
-      className={`flex flex-col gap-3 rounded-kartu p-4 md:flex-row md:items-center md:justify-between md:px-6 md:py-5 ${belum ? "bg-surface" : "bg-white"}`}>
+      className={`flex flex-col gap-3 rounded-kartu border p-4 md:flex-row md:items-center md:justify-between md:px-6 md:py-5 ${belum ? "border-subtle/70 bg-surface" : "border-subtle/80 bg-card shadow-2xs"}`}>
       <div className="flex min-w-0 flex-1 items-start gap-3">
-        <span className="mt-1 flex size-9 shrink-0 items-center justify-center rounded-kartu bg-neutral">
-          <Image src={IKON_JENIS[n.jenis]} alt="" width={20} height={20} />
+        <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-kartu bg-brand">
+          <Image src={IKON_JENIS[n.jenis]} alt="" width={19} height={19} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <Link
             href={n.tautan}
             onClick={bukaTujuan}
-            className="text-body text-ink hover:underline md:text-title">
+            className="text-body font-semibold text-ink hover:underline md:text-title">
             {n.judul}
           </Link>
           <span className="text-caption text-muted">{info}</span>
@@ -88,7 +88,7 @@ export function KartuNotifikasi({ n }: { n: BarisNotifikasi }) {
               type="button"
               disabled={sibuk}
               onClick={tandaiSatu}
-              className="rounded-kartu border border-ink bg-white px-4 py-1.5 text-caption text-ink disabled:opacity-60">
+              className="rounded-kartu border border-subtle bg-card px-4 py-1.5 text-caption font-medium text-ink hover:bg-surface disabled:opacity-60">
               {sibuk ? "Menyimpan…" : "Tandai Dibaca"}
             </button>
           </>
@@ -98,7 +98,7 @@ export function KartuNotifikasi({ n }: { n: BarisNotifikasi }) {
         <Link
           href={n.tautan}
           onClick={bukaTujuan}
-          className="rounded-kartu bg-brand px-4 py-1.5 text-caption text-ink">
+          className="rounded-kartu bg-brand px-4 py-1.5 text-caption font-semibold text-white">
           Buka
         </Link>
       </div>

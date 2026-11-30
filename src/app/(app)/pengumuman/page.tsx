@@ -40,7 +40,7 @@ export default async function HalamanPengumuman({ searchParams }: PageProps<"/pe
         tersembunyi={{ status: f.status, tingkat: f.tingkat, penerima: f.penerima }} />
 
       <div className="flex items-center justify-between md:hidden">
-        <h1 className="text-title text-white">Pengumuman</h1>
+        <h1 className="text-title text-ink">Pengumuman</h1>
         <TombolBuat label="Buat" />
       </div>
 
@@ -81,16 +81,16 @@ export default async function HalamanPengumuman({ searchParams }: PageProps<"/pe
         <div className="hidden md:block"><TombolBuat label="Buat Pengumuman" /></div>
       </div>
 
-      <p className="text-caption text-subtle md:text-body md:text-white" aria-live="polite">
+      <p className="text-caption font-semibold text-ink md:text-body" aria-live="polite">
         {daftar.length} pengumuman
         {perluKonfirmasi > 0 ? ` · ${perluKonfirmasi} perlu konfirmasi` : " · semua sudah dibaca"}
-        {adaFilter && <> · <Link href="/pengumuman" className="underline">hapus filter</Link></>}
+        {adaFilter && <> · <Link href="/pengumuman" className="font-normal text-brand underline dark:text-[#60a5fa]">hapus filter</Link></>}
       </p>
 
       {daftar.length === 0 ? (
-        <div className="flex flex-col items-start gap-3 rounded-kartu bg-white p-6">
+        <div className="flex flex-col items-start gap-3 rounded-kartu border border-subtle bg-card p-6">
           <p className="text-body text-ink">Tidak ada pengumuman yang cocok dengan pencarian atau filter ini.</p>
-          <Link href="/pengumuman" className="tombol border border-ink bg-white">Tampilkan semua pengumuman</Link>
+          <Link href="/pengumuman" className="tombol border border-subtle bg-card hover:bg-surface">Tampilkan semua pengumuman</Link>
         </div>
       ) : (
         <ul className="flex flex-col gap-3 md:gap-4">

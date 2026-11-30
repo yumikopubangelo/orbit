@@ -69,15 +69,15 @@ export default async function HalamanNotifikasi({ searchParams }: PageProps<"/no
         </Chip>
       </div>
 
-      <p className="text-caption text-subtle md:text-body md:text-white" aria-live="polite">
+      <p className="text-caption font-semibold text-ink md:text-body" aria-live="polite">
         {daftar.length} notifikasi · {belumDibaca > 0 ? `${belumDibaca} belum dibaca` : "semua sudah dibaca"}
-        {!tanpaFilter && <> · <Link href="/notifikasi" className="underline">hapus filter</Link></>}
+        {!tanpaFilter && <> · <Link href="/notifikasi" className="font-normal text-brand underline dark:text-[#60a5fa]">hapus filter</Link></>}
       </p>
 
       {daftar.length === 0 ? (
-        <div className="flex flex-col items-start gap-3 rounded-kartu bg-white p-6">
+        <div className="flex flex-col items-start gap-3 rounded-kartu border border-subtle bg-card p-6">
           <p className="text-body text-ink">Tidak ada notifikasi pada filter ini.</p>
-          <Link href="/notifikasi" className="tombol border border-ink bg-white">
+          <Link href="/notifikasi" className="tombol border border-subtle bg-card hover:bg-surface">
             Tampilkan semua notifikasi
           </Link>
         </div>

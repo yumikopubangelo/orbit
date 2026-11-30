@@ -22,7 +22,7 @@ export default async function LayoutAplikasi({ children }: LayoutProps<"/">) {
 function BukanAnggota() {
   return (
     <main className="flex min-h-dvh items-center justify-center p-6">
-      <section className="flex w-full max-w-[560px] flex-col gap-4 rounded-kartu bg-white p-6 md:p-12">
+      <section className="flex w-full max-w-[560px] flex-col gap-4 rounded-kartu border border-subtle bg-card p-6 md:p-12">
         <h1 className="text-title text-ink md:text-h1">Akun belum terdaftar</h1>
         <p className="text-body text-muted">
           Akun ini belum terdaftar sebagai anggota organisasi di ORBIT. Minta pengurus inti mendaftarkan

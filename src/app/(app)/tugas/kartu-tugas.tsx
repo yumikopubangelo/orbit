@@ -44,9 +44,9 @@ export function KartuTugas({ t, disorot = false }: { t: BarisTugas; disorot?: bo
   return (
     <article
       id={`tugas-${t.id}`}
-      className={`flex flex-col gap-2.5 rounded-kartu bg-white p-4 ${disorot ? "ring-3 ring-brand" : ""}`}>
+      className={`flex flex-col gap-2.5 rounded-kartu border border-subtle/80 bg-card p-4 shadow-2xs ${disorot ? "ring-3 ring-brand" : ""}`}>
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-body text-ink">{t.judul}</h3>
+        <h3 className="text-body font-semibold text-ink">{t.judul}</h3>
         {t.penting ? (
           <Badge nada="bahaya">Penting</Badge>
         ) : t.status === "selesai" ? (
@@ -61,7 +61,7 @@ export function KartuTugas({ t, disorot = false }: { t: BarisTugas; disorot?: bo
         <span>{infoPenugas}</span>
       </div>
 
-      {galat && <p role="alert" className="rounded-kartu bg-danger px-3 py-1 text-caption text-ink">{galat}</p>}
+      {galat && <p role="alert" className="rounded-kartu bg-danger px-3 py-1 text-caption text-white">{galat}</p>}
 
       <div className="flex flex-wrap items-center gap-2 border-t border-subtle pt-2.5">
         {t.status === "belum" && (
@@ -70,14 +70,14 @@ export function KartuTugas({ t, disorot = false }: { t: BarisTugas; disorot?: bo
               type="button"
               disabled={sibuk}
               onClick={() => pindah("sedang")}
-              className="rounded-kartu bg-brand px-4 py-1.5 text-caption text-ink disabled:opacity-60">
+              className="rounded-kartu bg-brand px-4 py-1.5 text-caption font-semibold text-white disabled:opacity-60">
               Mulai Kerjakan
             </button>
             <button
               type="button"
               disabled={sibuk}
               onClick={() => pindah("selesai")}
-              className="rounded-kartu bg-neutral px-4 py-1.5 text-caption text-ink disabled:opacity-60">
+              className="rounded-kartu bg-neutral px-4 py-1.5 text-caption font-medium text-ink disabled:opacity-60">
               Tandai Selesai
             </button>
           </>
@@ -88,14 +88,14 @@ export function KartuTugas({ t, disorot = false }: { t: BarisTugas; disorot?: bo
               type="button"
               disabled={sibuk}
               onClick={() => pindah("belum")}
-              className="rounded-kartu bg-neutral px-4 py-1.5 text-caption text-ink disabled:opacity-60">
+              className="rounded-kartu bg-neutral px-4 py-1.5 text-caption font-medium text-ink disabled:opacity-60">
               ← Belum
             </button>
             <button
               type="button"
               disabled={sibuk}
               onClick={() => pindah("selesai")}
-              className="rounded-kartu bg-brand px-4 py-1.5 text-caption text-ink disabled:opacity-60">
+              className="rounded-kartu bg-brand px-4 py-1.5 text-caption font-semibold text-white disabled:opacity-60">
               Tandai Selesai
             </button>
           </>

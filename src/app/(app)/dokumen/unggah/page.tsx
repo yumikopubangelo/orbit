@@ -12,7 +12,7 @@ export default async function HalamanUnggah({ searchParams }: PageProps<"/dokume
   return (
     <div className="flex flex-col gap-3 md:gap-6">
       <Breadcrumb bagian={[{ label: "Dokumen", href: "/dokumen" }, { label: "Upload Berkas" }]} />
-      <h1 className="text-title text-white md:text-h1">Upload Berkas</h1>
+      <h1 className="text-title text-ink md:text-h1">Upload Berkas</h1>
       <FormUnggah kegiatan={daftar.map((k) => ({ id: k.id, nama: k.nama }))} kegiatanAwal={awal} />
     </div>
   );

@@ -13,7 +13,7 @@ export default async function HalamanBuatPengumuman() {
   return (
     <div className="flex flex-col gap-3 md:gap-6">
       <Breadcrumb bagian={[{ label: "Pengumuman", href: "/pengumuman" }, { label: "Buat Pengumuman" }]} />
-      <h1 className="text-title text-white md:text-h1">Buat Pengumuman</h1>
+      <h1 className="text-title text-ink md:text-h1">Buat Pengumuman</h1>
       <FormPengumuman
         dokumen={dokumen.map((d) => ({ id: d.id, label: `${d.nama} (${d.kegiatan.nama})` }))}
         divisiAwal={divisiAwal}

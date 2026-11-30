@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MENU, aktif } from "./navigasi";
+import { TombolTema } from "./tombol-tema";
 
 /*
  * Kerangka halaman setelah login, dua bentuk sesuai Figma:
@@ -22,38 +23,39 @@ export function AppShell({ children, belumDibaca }: { children: React.ReactNode;
   return (
     <div className="flex min-h-dvh flex-col">
       {/* Mobile/App Bar */}
-      <header className="sticky top-0 z-20 flex h-16 items-center justify-between bg-brand px-4 py-2 md:hidden">
-        <Link href="/" className="flex items-center gap-2.5 text-logo text-ink">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface p-1">
-            <Image src="/logo-simbol.png" alt="" width={28} height={28} className="max-w-none" />
+      <header className="sticky top-0 z-20 flex h-16 items-center justify-between bg-[#07265e] px-4 py-2 shadow-sm dark:border-b dark:border-subtle md:hidden">
+        <Link href="/" className="flex items-center gap-2.5 text-logo text-white">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white p-1">
+            <Image src="/logo-simbol.png" alt="" width={28} height={28} />
           </span>
           <span>ORBIT</span>
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <TombolTema ukuran="size-9" />
           <Link
             href={notif.href}
             aria-label={notif.label}
             aria-current={diNotif ? "page" : undefined}
-            className="relative size-7">
-            <Image src="/ikon/notif-28-polos.svg" alt="" width={28} height={28} />
+            className={`relative flex size-9 items-center justify-center rounded-full transition-colors ${diNotif ? "bg-white/25" : "bg-white/12 hover:bg-white/20"}`}>
+            <Image src="/ikon/notif-28-polos.svg" alt="" width={21} height={21} />
             {adaNotif && (
               <span
                 aria-hidden
-                className="absolute -right-1.5 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[12px] leading-none text-ink">
+                className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[11px] font-bold leading-none text-white ring-2 ring-[#07265e]">
                 {belumDibaca}
               </span>
             )}
           </Link>
-          <Avatar ukuran="size-9" />
+          <Avatar ukuranWadah="size-9" ukuranIkon={20} />
         </div>
       </header>
 
       {/* Top Bar (tablet/desktop) */}
-      <header className="sticky top-0 z-20 hidden h-[84px] items-center justify-between bg-brand px-6 py-4 md:flex">
+      <header className="sticky top-0 z-20 hidden h-[84px] items-center justify-between bg-[#07265e] px-6 py-4 shadow-sm dark:border-b dark:border-subtle md:flex">
         <div className="flex items-center gap-5 lg:gap-7">
-          <Link href="/" aria-label="ORBIT" className="flex shrink-0 items-center gap-2.5 text-logo text-ink">
-            <span className="flex shrink-0 items-center justify-center rounded-full bg-surface p-1.5">
-              <Image src="/logo-simbol.png" alt="" width={36} height={36} className="max-w-none" />
+          <Link href="/" aria-label="ORBIT" className="flex shrink-0 items-center gap-2.5 text-logo text-white">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white p-1">
+              <Image src="/logo-simbol.png" alt="" width={32} height={32} />
             </span>
             <span className="hidden lg:inline">ORBIT</span>
           </Link>
@@ -62,33 +64,34 @@ export function AppShell({ children, belumDibaca }: { children: React.ReactNode;
               const on = aktif(pathname, m.href);
               return (
                 <Link key={m.href} href={m.href} aria-current={on ? "page" : undefined}
-                  className="flex flex-col items-center gap-1">
+                  className="flex flex-col items-center gap-1.5">
                   <span className="flex items-center gap-2">
                     <Image src={m.ikonAtas} alt="" width={20} height={20} />
-                    <span className="text-title text-ink">{m.label}</span>
+                    <span className={`text-title ${on ? "text-white" : "text-white/85 hover:text-white"}`}>{m.label}</span>
                   </span>
-                  <span className={`h-[3px] w-full ${on ? "bg-ink" : ""}`} />
+                  <span className={`h-[3px] w-full rounded-full ${on ? "bg-white" : ""}`} />
                 </Link>
               );
             })}
           </nav>
         </div>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-3">
+          <TombolTema ukuran="size-10" />
           <Link
             href={notif.href}
             aria-label={notif.label}
             aria-current={diNotif ? "page" : undefined}
-            className="relative size-8">
-            <Image src="/ikon/notif-32-polos.svg" alt="" width={32} height={32} />
+            className={`relative flex size-10 items-center justify-center rounded-full transition-colors ${diNotif ? "bg-white/25" : "bg-white/12 hover:bg-white/20"}`}>
+            <Image src="/ikon/notif-32-polos.svg" alt="" width={22} height={22} />
             {adaNotif && (
               <span
                 aria-hidden
-                className="absolute -right-1.5 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[12px] leading-none text-ink">
+                className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[11px] font-bold leading-none text-white ring-2 ring-[#07265e]">
                 {belumDibaca}
               </span>
             )}
           </Link>
-          <Avatar ukuran="" />
+          <Avatar ukuranWadah="size-10" ukuranIkon={22} />
         </div>
       </header>
 
@@ -98,7 +101,7 @@ export function AppShell({ children, belumDibaca }: { children: React.ReactNode;
 
       {/* Mobile/Bottom Nav */}
       <nav aria-label="Menu utama"
-        className="fixed inset-x-0 bottom-0 z-20 flex h-[72px] items-center border-t border-subtle bg-white pb-2.5 pt-2 md:hidden">
+        className="fixed inset-x-0 bottom-0 z-20 flex h-[72px] items-center border-t border-subtle bg-card pb-2.5 pt-2 md:hidden">
         {MENU.map((m) => {
           const on = aktif(pathname, m.href);
           return (
@@ -116,12 +119,12 @@ export function AppShell({ children, belumDibaca }: { children: React.ReactNode;
   );
 }
 
-/** "Avatar": lingkaran bg-surface, p-1, ikon User 40 px (Figma 78:41). */
-function Avatar({ ukuran }: { ukuran: string }) {
+/** "Avatar": lingkaran putih dengan ikon pengguna terpusat dan tidak pernah menembus tepi bulat. */
+function Avatar({ ukuranWadah, ukuranIkon }: { ukuranWadah: string; ukuranIkon: number }) {
   return (
     <Link href="/profil" aria-label="Profil"
-      className={`flex items-center justify-center rounded-full bg-surface p-1 ${ukuran}`}>
-      <Image src="/ikon/pengguna.svg" alt="" width={40} height={40} className="max-w-none" />
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white transition-opacity hover:opacity-90 ${ukuranWadah}`}>
+      <Image src="/ikon/pengguna.svg" alt="" width={ukuranIkon} height={ukuranIkon} />
     </Link>
   );
 }

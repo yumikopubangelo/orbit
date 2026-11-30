@@ -1,42 +1,57 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Token desain ORBIT — diambil dari variabel Figma (file "Wireframe", halaman
- * Prototype - Responsive). Nama Figma di komentar supaya bisa ditelusuri balik.
- * Satu tema saja (gelap di halaman, kartu terang), sama dengan desain.
+ * Token desain ORBIT — diambil dari variabel Figma dan diperluas dengan dukungan
+ * Mode Terang (bawaan) serta Mode Gelap (html.dark).
  */
 @theme {
-  /* Warna — disesuaikan ke palet biru royal, biru langit, dan biru es */
-  --color-page: #0c2d72;      /* --color-bg-page      : latar halaman biru tua/royal */
-  --color-brand: #5bb5f5;     /* --color-bg-brand     : top bar, pill aktif, tombol utama (biru langit cerah) */
-  --color-surface: #e4f2fe;   /* --color-bg-surface   : kartu pengumuman, avatar, lencana logo (biru es muda) */
-  --color-neutral: #cde5fa;   /* --color-bg-neutral   : filter chip & tombol sekunder (biru es) */
-  --color-ink: #091e47;       /* --color-text-primary / --color-border-default / --color-bg-inverse (navy pekat) */
-  --color-muted: #415e8c;     /* --color-text-muted   : keterangan, tab nonaktif (biru sabak) */
-  --color-subtle: #b8d7f4;    /* --color-border-subtle: garis batas halus & teks sekunder di latar gelap */
-  --color-danger: #eb5757;    /* --color-status-danger : badge merah = butuh tindakan */
-  --color-success: #2ebc7b;   /* --color-status-success: badge hijau = selesai/aktif */
-  --color-warning: #f2c94c;   /* --color-status-warning: badge kuning = Arsip */
+  /* Warna Mode Terang — Top Bar & tombol utama biru tua (#07265e), latar terang (#f4f8fe) */
+  --color-page: #f4f8fe;      /* --color-bg-page      : latar halaman terang biru muda sejuk */
+  --color-card: #ffffff;      /* --color-bg-card      : permukaan kartu putih, modal, input, bottom nav */
+  --color-brand: #07265e;     /* --color-bg-brand     : top bar, pill aktif, tombol utama (biru tua) */
+  --color-surface: #e6f0fd;   /* --color-bg-surface   : kartu pengumuman, kegiatan, hover baris */
+  --color-neutral: #dce9fa;   /* --color-bg-neutral   : tombol sekunder & lencana hitung */
+  --color-ink: #091e47;       /* --color-text-primary / --color-border-default (navy pekat) */
+  --color-muted: #47628c;     /* --color-text-muted   : keterangan, tab nonaktif (biru sabak) */
+  --color-subtle: #cbd9ee;    /* --color-border-subtle: garis batas halus kartu, input, tabel */
+  --color-danger: #ef4444;    /* --color-status-danger : badge merah = butuh tindakan */
+  --color-success: #4ade80;   /* --color-status-success: badge hijau = selesai/aktif */
+  --color-warning: #fbbf24;   /* --color-status-warning: badge kuning = Arsip */
 
-  /* Huruf: satu keluarga (IM Fell French Canon), dipasang di layout.tsx */
-  --font-sans: var(--font-orbit), Georgia, serif;
+  /* Huruf utama: Plus Jakarta Sans (dipasang di layout.tsx) */
+  --font-sans: var(--font-orbit), ui-sans-serif, system-ui, sans-serif;
 
-  /* Skala teks Figma (ukuran / tinggi baris) */
-  --text-display: 64px;       /* "ORBIT" di halaman login ponsel (M01) */
-  --text-display--line-height: normal;
-  --text-h1: 40px;            /* Heading/H1 */
-  --text-h1--line-height: 48px;
-  --text-h2: 32px;            /* Heading/H2 */
-  --text-h2--line-height: 40px;
-  --text-title: 24px;         /* Title/Large */
-  --text-title--line-height: 32px;
-  --text-body: 20px;          /* Body/Regular */
-  --text-body--line-height: 28px;
-  --text-caption: 18px;       /* Caption/Regular */
-  --text-caption--line-height: 24px;
-  --text-nav: 13px;           /* label bottom nav */
-  --text-nav--line-height: 22px;
-  --text-logo: 28px;          /* "ORBIT" di app bar ponsel */
+  /* Skala teks antarmuka (disesuaikan proporsi x-height Plus Jakarta Sans + hierarki ketebalan) */
+  --text-display: 52px;       /* "ORBIT" di halaman login ponsel (M01) */
+  --text-display--line-height: 1.1;
+  --text-display--font-weight: 800;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: 34px;            /* Heading/H1 */
+  --text-h1--line-height: 42px;
+  --text-h1--font-weight: 700;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: 26px;            /* Heading/H2 */
+  --text-h2--line-height: 34px;
+  --text-h2--font-weight: 700;
+  --text-h2--letter-spacing: -0.015em;
+  --text-title: 19px;         /* Title/Large (nav link atas, judul kartu desktop) */
+  --text-title--line-height: 28px;
+  --text-title--font-weight: 600;
+  --text-title--letter-spacing: -0.01em;
+  --text-body: 16px;          /* Body/Regular */
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 450;
+  --text-caption: 14px;       /* Caption/Regular (keterangan, badge) */
+  --text-caption--line-height: 20px;
+  --text-caption--font-weight: 500;
+  --text-nav: 12px;           /* label bottom nav */
+  --text-nav--line-height: 18px;
+  --text-nav--font-weight: 600;
+  --text-logo: 24px;          /* "ORBIT" di app bar & top bar */
+  --text-logo--line-height: 30px;
+  --text-logo--font-weight: 800;
+  --text-logo--letter-spacing: 0.03em;
 
   /* Sudut: --radius-lg Figma = 15px. Jarak memakai skala bawaan Tailwind
      (1 = 4px, 2 = 8px, 4 = 16px, 6 = 24px, 8 = 32px) = --spacing-xs..xl Figma. */
@@ -48,22 +63,58 @@
    Varian warna ditambahkan di tempat pakai: bg-brand (Primary), bg-white + border (Secondary),
    bg-neutral, bg-ink + text-white (Dark). */
 @utility tombol {
-  @apply inline-flex items-center justify-center gap-2 rounded-kartu px-6 py-3 text-body whitespace-nowrap
+  @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-kartu px-6 py-3 text-body font-semibold whitespace-nowrap
     text-ink disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60;
 }
 
-/* "Input" (Figma): tinggi 46 px, latar putih, garis ink, sudut 15. */
+/* "Input" (Figma): tinggi 46 px, latar kartu, garis halus, sudut 15. */
 @utility masukan {
-  @apply h-[46px] w-full rounded-kartu border border-ink bg-white px-4 text-body text-ink outline-none
-    placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/40;
+  @apply h-[46px] w-full rounded-kartu border border-subtle bg-card px-4 text-body text-ink outline-none
+    placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/25;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-page: #081124;
+  --color-card: #101d36;
+  --color-brand: #2563eb;
+  --color-surface: #16284a;
+  --color-neutral: #1f3560;
+  --color-ink: #eaf2ff;
+  --color-muted: #95b0d8;
+  --color-subtle: #253c66;
 }
 
 body {
   background-color: var(--color-page);
-  background-image: linear-gradient(135deg, #0b2868 0%, #123e91 55%, #1b56b5 100%);
+  background-image: linear-gradient(180deg, #eaf2fe 0%, #f5f9ff 38%, #f4f8fe 100%);
   background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+html.dark body {
+  background-image: linear-gradient(180deg, #070f20 0%, #0b1730 50%, #081124 100%);
+}
+
+/* Elemen berlatar --color-brand memakai teks putih secara bawaan. */
+.tombol.bg-brand {
+  color: #ffffff;
+}
+
+/* Penyesuaian kontras ikon SVG garis gelap saat berada di atas kartu mode gelap. */
+html.dark img[src="/ikon/berkas.svg"],
+html.dark img[src="/ikon/unggah.svg"],
+html.dark img[src="/ikon/drive.svg"] {
+  filter: brightness(0) invert(1) opacity(0.9);
+}
+
+html.dark img[src="/ikon/cari.svg"],
+html.dark img[src="/ikon/nav-beranda.svg"],
+html.dark img[src="/ikon/nav-dokumen.svg"],
+html.dark img[src="/ikon/nav-pengumuman.svg"],
+html.dark img[src="/ikon/nav-tugas.svg"] {
+  filter: brightness(0) invert(1) opacity(0.68);
 }
 
 /* Fokus keyboard terlihat di latar gelap maupun terang. */

@@ -7,17 +7,22 @@ export type NadaBadge = "bahaya" | "sukses" | "arsip";
 
 /** "Badge" (75:71): hijau = selesai/aktif, kuning = arsip, merah = butuh tindakan. */
 export function Badge({ nada, children }: { nada: NadaBadge; children: React.ReactNode }) {
-  const warna = nada === "bahaya" ? "bg-danger" : nada === "arsip" ? "bg-warning" : "bg-success";
+  const warna =
+    nada === "bahaya"
+      ? "bg-danger text-white"
+      : nada === "arsip"
+        ? "bg-warning text-[#3b2500]"
+        : "bg-success text-[#06281e]";
   return (
-    <span className={`inline-flex shrink-0 rounded-kartu px-4 py-1 text-caption whitespace-nowrap text-ink ${warna}`}>
+    <span className={`inline-flex shrink-0 rounded-kartu px-4 py-1 text-caption font-semibold whitespace-nowrap ${warna}`}>
       {children}
     </span>
   );
 }
 
-/** Judul bagian di latar gelap: 24/32 di ponsel, Heading/H2 32/40 di tablet. */
+/** Judul bagian di halaman terang: 19/28 di ponsel, Heading/H2 di tablet/desktop. */
 export function JudulBagian({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-title text-white md:text-h2">{children}</h2>;
+  return <h2 className="text-title text-ink md:text-h2">{children}</h2>;
 }
 
 /** Badge status dokumen (v2, temuan T1: Berlaku hijau / Arsip kuning). */
@@ -29,13 +34,13 @@ export function BadgeStatus({ status }: { status: "berlaku" | "arsip" }) {
 export function Breadcrumb({ bagian }: { bagian: { label: string; href?: string }[] }) {
   return (
     <nav aria-label="Jejak halaman">
-      <ol className="flex flex-wrap items-center gap-2 text-body text-white">
+      <ol className="flex flex-wrap items-center gap-2 text-body text-muted">
         {bagian.map((b, i) => (
           // Ponsel: bagian terakhir disembunyikan (sudah tampil sebagai judul halaman tepat di bawahnya).
           <li key={i} className={`items-center gap-2 ${i === bagian.length - 1 && i > 0 ? "hidden md:flex" : "flex"}`}>
             {i > 0 && <span aria-hidden>/</span>}
-            {b.href ? <Link href={b.href} className="hover:underline">{b.label}</Link>
-              : <span aria-current="page">{b.label}</span>}
+            {b.href ? <Link href={b.href} className="hover:text-ink hover:underline">{b.label}</Link>
+              : <span aria-current="page" className="font-semibold text-ink">{b.label}</span>}
           </li>
         ))}
       </ol>
@@ -56,11 +61,11 @@ export function InfoBaris({ label, children }: { label: string; children: React.
   );
 }
 
-/** Keterangan arti status dengan ikon Info (v2, temuan T1). */
-export function Keterangan({ children, gelap = false }: { children: React.ReactNode; gelap?: boolean }) {
+/** Keterangan arti status dengan ikon Info bulat biru (v2, temuan T1). */
+export function Keterangan({ children }: { children: React.ReactNode; gelap?: boolean }) {
   return (
-    <p className={`flex items-start gap-2 text-caption ${gelap ? "text-white" : "text-muted"}`}>
-      <Image src={gelap ? "/ikon/info.svg" : "/ikon/info-muted.svg"} alt="" width={20} height={20} className="mt-0.5 shrink-0" />
+    <p className="flex items-start gap-2 text-caption text-muted">
+      <Image src="/ikon/info.svg" alt="" width={20} height={20} className="mt-0.5 shrink-0" />
       <span>{children}</span>
     </p>
   );
@@ -71,7 +76,7 @@ export function KolomCari({ action = "/cari", nilai, placeholder = "Cari dokumen
   { action?: string; nilai?: string; placeholder?: string; tersembunyi?: Record<string, string | undefined> }) {
   return (
     <form action={action} role="search"
-      className="flex w-full items-center gap-4 rounded-kartu border border-ink bg-white px-4 py-2">
+      className="flex w-full items-center gap-3.5 rounded-kartu border border-subtle bg-card px-4 py-2.5 shadow-xs focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20">
       {Object.entries(tersembunyi).map(([k, v]) => v ? <input key={k} type="hidden" name={k} value={v} /> : null)}
       <Image src="/ikon/cari.svg" alt="" width={20} height={20} />
       <label className="sr-only" htmlFor="q">Cari</label>
@@ -85,7 +90,7 @@ export function KolomCari({ action = "/cari", nilai, placeholder = "Cari dokumen
 export function Chip({ href, children, aktif = false }: { href: string; children: React.ReactNode; aktif?: boolean }) {
   return (
     <Link href={href} aria-current={aktif ? "true" : undefined}
-      className={`inline-flex shrink-0 items-center rounded-kartu px-6 py-2 text-body whitespace-nowrap text-ink ${aktif ? "bg-brand" : "bg-neutral"}`}>
+      className={`inline-flex shrink-0 items-center rounded-kartu px-5 py-2 text-body font-medium whitespace-nowrap transition-colors ${aktif ? "bg-brand text-white shadow-xs" : "border border-subtle bg-card text-ink shadow-2xs hover:bg-surface"}`}>
       {children}
     </Link>
   );
@@ -99,14 +104,16 @@ export function KartuDaftar({ href, judul, keterangan, badge, latar = "surface",
   href: string; judul: string; keterangan: string; badge?: React.ReactNode;
   latar?: "surface" | "putih"; baris?: boolean;
 }) {
-  const bg = latar === "putih" ? "bg-white" : "bg-surface";
+  const bg = latar === "putih"
+    ? "border border-subtle/80 bg-card shadow-2xs hover:border-brand/40"
+    : "border border-subtle/60 bg-surface hover:border-brand/40";
   const tata = baris
     ? "flex-col gap-1.5 p-4 md:flex-row md:items-center md:gap-4 md:px-8 md:py-6"
     : "flex-col gap-1.5 p-4";
   return (
-    <Link href={href} className={`flex w-full items-start rounded-kartu ${bg} ${tata}`}>
+    <Link href={href} className={`flex w-full items-start rounded-kartu transition-colors ${bg} ${tata}`}>
       <span className="flex min-w-0 flex-1 flex-col gap-1.5 md:gap-1">
-        <span className={`text-body text-ink ${baris ? "md:text-title" : ""}`}>{judul}</span>
+        <span className={`text-body font-semibold text-ink ${baris ? "md:text-title" : ""}`}>{judul}</span>
         <span className="text-caption text-muted">{keterangan}</span>
       </span>
       {badge}
@@ -118,9 +125,9 @@ export function KartuDaftar({ href, judul, keterangan, badge, latar = "surface",
 export function KartuKegiatan({ href, label }: { href: string; label: string }) {
   return (
     <Link href={href}
-      className="flex h-[117px] min-w-0 flex-col items-start justify-center gap-2 rounded-kartu bg-surface p-6">
+      className="flex h-[117px] min-w-0 flex-col items-start justify-center gap-2 rounded-kartu border border-subtle/70 bg-surface p-6 transition-colors hover:border-brand/30">
       <Image src="/ikon/berkas.svg" alt="" width={32} height={32} />
-      <span className="text-body whitespace-nowrap text-ink">{label}</span>
+      <span className="text-body font-semibold whitespace-nowrap text-ink">{label}</span>
     </Link>
   );
 }
